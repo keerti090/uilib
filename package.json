@@ -9,7 +9,7 @@
     "test": "ng test",
     "storybook": "ng run storybook-apptium:storybook",
     "build-storybook": "ng run storybook-apptium:build-storybook",
-    "chromatic": "npx chromatic --project-token=chpt_3c110c20dc54088"
+    "chromatic": "chromatic"
   },
   "private": true,
   "dependencies": {
