@@ -1,0 +1,253 @@
+{
+  "_about": "Prototype tasks given verbatim to every agent. Needs are described in plain words (no component names) so the pack measures whether agents map the same need to the same uilib component. `expect` maps each need to the component(s) the docs prescribe; `forbid` lists things the docs rule out.",
+  "tasks": [
+    {
+      "id": "customers-list",
+      "title": "Customers list page",
+      "brief": "Build a single Angular screen (one standalone component): the Customers list page of the reseller portal for an account manager who needs to find a customer and act on it. Include the app top bar with 'Customers' active, a trail back to Home, the page title with an 'Add customer' action, a search field, a filter for status (All / Active / Suspended / Pending), a table of 8 customers (name, ID, status label, active subscriptions, monthly revenue, row actions), a way to delete a customer with a confirmation that names the customer, an empty state for no search results, and the legal footer.",
+      "expect": {
+        "top app bar": [
+          "NavBar"
+        ],
+        "legal footer": [
+          "Footer"
+        ],
+        "trail back to Home": [
+          "Breadcrumb"
+        ],
+        "page title": [
+          "Header"
+        ],
+        "actions": [
+          "Button"
+        ],
+        "search field": [
+          "Input"
+        ],
+        "status filter": [
+          "Combobox",
+          "SegmentedControl"
+        ],
+        "status label": [
+          "Badge"
+        ],
+        "delete confirmation": [
+          "DialogueBox"
+        ]
+      },
+      "materialAllowed": [
+        "mat-table",
+        "mat-tab-group",
+        "matTooltip",
+        "mat-menu",
+        "mat-paginator",
+        "MatSnackBar",
+        "mat-progress-bar",
+        "mat-accordion",
+        "mat-sort",
+        "mat-divider",
+        "mat-list"
+      ]
+    },
+    {
+      "id": "dashboard",
+      "title": "Reseller dashboard",
+      "brief": "Build a single Angular screen (one standalone component): the Dashboard home of the reseller portal for a reseller owner who needs a quick view of business health. Include the app top bar with 'Dashboard' active, a page title with a 'Customize dashboard' action, a page-wide message strip announcing scheduled maintenance that can be dismissed, a switch between 'Last 7 days / 30 days / 12 months', five KPI cards each with an icon tile (use the KPIs from the sample content), a 'Renewals due' card listing 5 subscriptions with a status label each and the account owner's picture/initials, a loading state for the renewals card, and the legal footer.",
+      "expect": {
+        "top app bar": [
+          "NavBar"
+        ],
+        "legal footer": [
+          "Footer"
+        ],
+        "page title": [
+          "Header"
+        ],
+        "actions": [
+          "Button"
+        ],
+        "maintenance strip": [
+          "Banner"
+        ],
+        "period switch": [
+          "SegmentedControl"
+        ],
+        "KPI icon tile": [
+          "Icon"
+        ],
+        "status label": [
+          "Badge"
+        ],
+        "owner picture": [
+          "Avatar"
+        ],
+        "loading state": [
+          "InlineLoader",
+          "InlineLoaderWithText",
+          "ContentLoaderDots"
+        ]
+      },
+      "materialAllowed": [
+        "mat-table",
+        "mat-tab-group",
+        "matTooltip",
+        "mat-menu",
+        "mat-paginator",
+        "MatSnackBar",
+        "mat-progress-bar",
+        "mat-accordion",
+        "mat-sort",
+        "mat-divider",
+        "mat-list"
+      ]
+    },
+    {
+      "id": "subscription-form",
+      "title": "Edit subscription form",
+      "brief": "Build a single Angular screen (one standalone component): the Edit subscription page for SUB-10233 (Microsoft 365 Business Standard, customer Nova Digital) for an account manager changing a subscription. Include the app top bar with 'Subscriptions' active, a trail Home > Subscriptions > SUB-10233, the page title, a read-only summary of the current subscription (label/value pairs), a licence quantity control (min 1, max 300), a billing frequency choice (Monthly / Annual, mutually exclusive, visible options), a plan picker from 4 plans, a start date, an auto-renew on/off setting, a terms acknowledgement tick box, an inline validation error state, a success message after saving, Save and Cancel actions, and the legal footer.",
+      "expect": {
+        "top app bar": [
+          "NavBar"
+        ],
+        "legal footer": [
+          "Footer"
+        ],
+        "trail": [
+          "Breadcrumb"
+        ],
+        "page title": [
+          "Header"
+        ],
+        "summary pairs": [
+          "DescriptionList"
+        ],
+        "quantity": [
+          "NumericStepper"
+        ],
+        "billing frequency": [
+          "RadioButtonGroup",
+          "RadioButton",
+          "SegmentedControl"
+        ],
+        "plan picker": [
+          "Combobox"
+        ],
+        "start date": [
+          "DatePicker"
+        ],
+        "auto-renew": [
+          "Toggle"
+        ],
+        "terms tick box": [
+          "Checkbox"
+        ],
+        "success message": [
+          "Alert"
+        ],
+        "actions": [
+          "Button"
+        ]
+      },
+      "materialAllowed": [
+        "mat-table",
+        "mat-tab-group",
+        "matTooltip",
+        "mat-menu",
+        "mat-paginator",
+        "MatSnackBar",
+        "mat-progress-bar",
+        "mat-accordion",
+        "mat-sort",
+        "mat-divider",
+        "mat-list"
+      ]
+    },
+    {
+      "id": "order-wizard",
+      "title": "New order wizard",
+      "brief": "Build a single Angular screen (one standalone component): step 2 of a 4-step 'New order' flow (Customer > Products > Review > Confirm) for an account manager placing an order for Techify Inc. Include the app top bar with 'Orders' active, the page title, a step progress indicator, a product chooser where several products can be ticked from 6 options with a 'select all', a quantity per ticked product, a dialog that opens to show product details (title, body, Close / Add to order), an inline info message about prorated pricing, Back / Next actions, and the legal footer.",
+      "expect": {
+        "top app bar": [
+          "NavBar"
+        ],
+        "legal footer": [
+          "Footer"
+        ],
+        "page title": [
+          "Header"
+        ],
+        "step progress": [
+          "ProgressStepper"
+        ],
+        "product chooser": [
+          "CheckboxGroup",
+          "Checkbox"
+        ],
+        "quantity": [
+          "NumericStepper"
+        ],
+        "details dialog": [
+          "Modal"
+        ],
+        "info message": [
+          "Alert"
+        ],
+        "actions": [
+          "Button"
+        ]
+      },
+      "materialAllowed": [
+        "mat-divider",
+        "mat-list",
+        "matTooltip"
+      ]
+    }
+  ],
+  "forbid": {
+    "_about": "Angular Material / native things that have a uilib component. Using the tag or attribute in a template (or importing MatDialog) instead of the uilib component is a 'bypassed library' finding. Keys are lower-case tag names; attributes are listed separately.",
+    "materialTagWithUilibEquivalent": {
+      "mat-checkbox": "Checkbox",
+      "mat-slide-toggle": "Toggle",
+      "mat-radio-group": "RadioButtonGroup",
+      "mat-radio-button": "RadioButton",
+      "mat-select": "Combobox",
+      "mat-autocomplete": "Combobox",
+      "mat-form-field": "Input",
+      "mat-datepicker": "DatePicker",
+      "mat-datepicker-toggle": "DatePicker",
+      "mat-date-range-input": "DateRangePicker",
+      "mat-chip": "Badge",
+      "mat-chip-set": "Badge",
+      "mat-chip-listbox": "Badge",
+      "mat-button-toggle-group": "SegmentedControl",
+      "mat-progress-spinner": "InlineLoader",
+      "mat-spinner": "InlineLoader",
+      "mat-icon": "Icon",
+      "mat-toolbar": "NavBar",
+      "mat-stepper": "ProgressStepper"
+    },
+    "materialAttrWithUilibEquivalent": {
+      "mat-button": "Button",
+      "mat-raised-button": "Button",
+      "mat-flat-button": "Button",
+      "mat-stroked-button": "Button",
+      "mat-icon-button": "Button",
+      "mat-fab": "Button",
+      "mat-mini-fab": "Button",
+      "matInput": "Input",
+      "matBadge": "BadgeIndicator"
+    },
+    "materialImportWithUilibEquivalent": {
+      "MatDialog": "Modal / DialogueBox",
+      "MatDialogModule": "Modal / DialogueBox",
+      "MatBottomSheet": "Modal"
+    },
+    "nativeElements": [
+      "button",
+      "input",
+      "select",
+      "textarea",
+      "dialog"
+    ]
+  }
+}

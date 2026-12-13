@@ -96,3 +96,6 @@ export * from './lib/toggle/toggle.component';
 // Tree View
 export * from './lib/tree-view/tree-view-item.component';
 export * from './lib/tree-view/tree-view.component';
+
+// AG Grid Table
+export * from './lib/ag-grid-table/ag-grid-table.component';

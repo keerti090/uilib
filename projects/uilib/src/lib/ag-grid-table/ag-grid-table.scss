@@ -1,0 +1,568 @@
+@use 'ag-grid-community/styles' as ag-grid;
+@use '../../styles/primitives' as *;
+@use '../../styles/numbers' as *;
+@use '../../styles/colors' as *;
+@use '../../styles/typography' as *;
+
+@include ag-grid.grid-styles((theme: quartz));
+
+appcore-ag-grid-table {
+  display: block;
+}
+
+// ─── Root panel ───────────────────────────────────────────────────────────────
+
+.appcore-ag-grid-table {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 300px;
+  background-color: var(--appcore-table-background, #{$color-tokens-surface-neutral-white});
+  border: 1px solid var(--appcore-table-border, #{$color-tokens-border-neutral-light-stroke-divider});
+  border-radius: $number-tokens-corner-radius-3;
+  overflow: hidden;
+  font-family: $font-inter;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+  &--error {
+    // Error state styling handled by overlay
+  }
+}
+
+// ─── Toolbar ──────────────────────────────────────────────────────────────────
+
+.appcore-ag-grid-table__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $number-tokens-padding-4 $number-tokens-padding-5;
+  border-bottom: 1px solid $color-tokens-border-neutral-light-stroke-divider;
+  background-color: var(--appcore-table-surface, #{$color-tokens-surface-neutral-white-faded});
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: $number-tokens-spacing-3;
+}
+
+.appcore-ag-grid-table__toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: $number-tokens-spacing-3;
+  flex: 1;
+  min-width: 0;
+}
+
+.appcore-ag-grid-table__toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: $number-tokens-spacing-2;
+  flex-shrink: 0;
+}
+
+.appcore-ag-grid-table__title {
+  font-size: $font-size-6;
+  font-weight: $font-weight-inter-0;
+  line-height: $line-height-6;
+  color: var(--appcore-table-text, #{$color-tokens-content-neutral-display-heading1-label1-selected});
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.appcore-ag-grid-table__subtitle {
+  font-size: $font-size-14;
+  font-weight: $font-weight-inter-2;
+  line-height: $line-height-14;
+  color: $color-tokens-content-neutral-disabled;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// ─── Toolbar Buttons ──────────────────────────────────────────────────────────
+
+.appcore-ag-grid-table__toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $number-tokens-spacing-2;
+  padding: $number-tokens-padding-2 $number-tokens-padding-4;
+  border: 1.5px solid $color-tokens-border-neutral-light-stroke-divider;
+  border-radius: $number-tokens-corner-radius-2;
+  background-color: $color-tokens-surface-neutral-white;
+  font-family: $font-inter;
+  font-size: $font-size-14;
+  font-weight: $font-weight-inter-1;
+  line-height: $line-height-14;
+  color: $color-tokens-content-neutral-heading2-label2-body1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    background-color: $color-tokens-surface-neutral-white-hover;
+    border-color: $color-tokens-border-neutral-dark-stroke-divider;
+  }
+
+  &:active:not(:disabled) {
+    background-color: $color-tokens-surface-neutral-white-pressed;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    background-color: $color-tokens-surface-primary-default;
+    border-color: $color-tokens-surface-primary-default;
+    color: $color-tokens-content-neutral-button-darkbg;
+
+    &:hover:not(:disabled) {
+      background-color: $color-tokens-surface-primary-hover;
+      border-color: $color-tokens-surface-primary-hover;
+    }
+
+    &:active:not(:disabled) {
+      background-color: $color-tokens-surface-primary-pressed;
+      border-color: $color-tokens-surface-primary-pressed;
+    }
+  }
+}
+
+.appcore-ag-grid-table__icon--spinning {
+  animation: appcore-ag-grid-table__spin 1s linear infinite;
+}
+
+@keyframes appcore-ag-grid-table__spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+// ─── Export Menu ──────────────────────────────────────────────────────────────
+
+.appcore-ag-grid-table__export-menu {
+  position: relative;
+}
+
+.appcore-ag-grid-table__export-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: $number-tokens-spacing-1;
+  min-width: 140px;
+  background-color: $color-tokens-surface-neutral-white;
+  border: 1px solid $color-tokens-border-neutral-light-stroke-divider;
+  border-radius: $number-tokens-corner-radius-2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  z-index: 100;
+  overflow: hidden;
+}
+
+.appcore-ag-grid-table__export-item {
+  display: flex;
+  align-items: center;
+  gap: $number-tokens-spacing-2;
+  width: 100%;
+  padding: $number-tokens-padding-3 $number-tokens-padding-4;
+  border: none;
+  background: transparent;
+  font-family: $font-inter;
+  font-size: $font-size-6;
+  font-weight: $font-weight-inter-2;
+  line-height: $line-height-6;
+  color: $color-tokens-content-neutral-heading2-label2-body1;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: $color-tokens-surface-neutral-white-faded;
+  }
+
+  &:active {
+    background-color: $color-tokens-surface-neutral-white-hover;
+  }
+}
+
+.appcore-ag-grid-table__custom-actions {
+  display: flex;
+  align-items: center;
+  gap: $number-tokens-spacing-2;
+}
+
+// ─── Column Manager Panel ─────────────────────────────────────────────────────
+
+.appcore-ag-grid-table__column-manager-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+  animation: appcore-ag-grid-table__fade-in 0.2s ease;
+}
+
+@keyframes appcore-ag-grid-table__fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.appcore-ag-grid-table__column-manager-panel {
+  width: 320px;
+  max-height: 100vh;
+  animation: appcore-ag-grid-table__slide-in 0.3s ease;
+}
+
+@keyframes appcore-ag-grid-table__slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+// ─── Grid Container ───────────────────────────────────────────────────────────
+
+.appcore-ag-grid-table__grid-container {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+// ─── Loading Overlay ──────────────────────────────────────────────────────────
+
+.appcore-ag-grid-table__loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.9);
+  z-index: 10;
+  gap: $number-tokens-spacing-3;
+}
+
+.appcore-ag-grid-table__loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid $color-tokens-border-neutral-light-stroke-divider;
+  border-top-color: $color-tokens-surface-primary-default;
+  border-radius: 50%;
+  animation: appcore-ag-grid-table__spin 1s linear infinite;
+}
+
+.appcore-ag-grid-table__loading-text {
+  font-size: $font-size-6;
+  font-weight: $font-weight-inter-2;
+  line-height: $line-height-6;
+  color: $color-tokens-content-neutral-disabled;
+}
+
+// ─── Error Overlay ────────────────────────────────────────────────────────────
+
+.appcore-ag-grid-table__error-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-tokens-surface-error-background-light;
+  z-index: 10;
+  padding: $number-tokens-padding-6;
+  text-align: center;
+  gap: $number-tokens-spacing-3;
+}
+
+.appcore-ag-grid-table__error-icon {
+  color: $color-tokens-surface-error-default;
+}
+
+.appcore-ag-grid-table__error-text {
+  font-size: $font-size-6;
+  font-weight: $font-weight-inter-2;
+  line-height: $line-height-6;
+  color: $color-tokens-content-error-default;
+  max-width: 400px;
+}
+
+.appcore-ag-grid-table__retry-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $number-tokens-padding-3 $number-tokens-padding-6;
+  border: 1.5px solid $color-tokens-surface-error-default;
+  border-radius: $number-tokens-corner-radius-3;
+  background-color: $color-tokens-surface-error-default;
+  font-family: $font-inter;
+  font-size: $font-size-6;
+  font-weight: $font-weight-inter-1;
+  line-height: $line-height-6;
+  color: $color-tokens-content-neutral-button-darkbg;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background-color: $color-tokens-surface-error-hover;
+    border-color: $color-tokens-surface-error-hover;
+  }
+
+  &:active {
+    background-color: $color-tokens-surface-error-pressed;
+    border-color: $color-tokens-surface-error-pressed;
+  }
+}
+
+// ─── Empty State ──────────────────────────────────────────────────────────────
+
+.appcore-ag-grid-table__empty-state {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-tokens-surface-neutral-white;
+  z-index: 10;
+  padding: $number-tokens-padding-6;
+  text-align: center;
+  gap: $number-tokens-spacing-3;
+}
+
+.appcore-ag-grid-table__empty-icon {
+  color: $color-tokens-content-neutral-disabled;
+  opacity: 0.5;
+}
+
+.appcore-ag-grid-table__empty-text {
+  font-size: $font-size-6;
+  font-weight: $font-weight-inter-2;
+  line-height: $line-height-6;
+  color: $color-tokens-content-neutral-disabled;
+  max-width: 400px;
+}
+
+.appcore-ag-grid-table__empty-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $number-tokens-padding-3 $number-tokens-padding-6;
+  border: 1.5px solid $color-tokens-surface-primary-default;
+  border-radius: $number-tokens-corner-radius-3;
+  background-color: $color-tokens-surface-primary-default;
+  font-family: $font-inter;
+  font-size: $font-size-6;
+  font-weight: $font-weight-inter-1;
+  line-height: $line-height-6;
+  color: $color-tokens-content-neutral-button-darkbg;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background-color: $color-tokens-surface-primary-hover;
+    border-color: $color-tokens-surface-primary-hover;
+  }
+
+  &:active {
+    background-color: $color-tokens-surface-primary-pressed;
+    border-color: $color-tokens-surface-primary-pressed;
+  }
+}
+
+// ─── AG Grid ──────────────────────────────────────────────────────────────────
+// Styled through the Quartz theme's CSS variables rather than its internal DOM.
+
+.appcore-ag-grid-table__grid.ag-theme-quartz {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+
+  --ag-font-family: #{$font-inter};
+  --ag-font-size: #{$font-size-6};
+  --ag-background-color: #{$color-tokens-surface-neutral-white};
+  --ag-foreground-color: #{$color-tokens-content-neutral-heading2-label2-body1};
+  --ag-header-background-color: #{$color-tokens-surface-neutral-white-faded};
+  --ag-header-foreground-color: #{$color-tokens-content-neutral-display-heading1-label1-selected};
+  --ag-odd-row-background-color: #{$color-tokens-surface-neutral-white};
+  --ag-row-hover-color: #{$color-tokens-surface-neutral-white-faded};
+  --ag-selected-row-background-color: #{$color-tokens-surface-primary-background-light};
+  --ag-border-color: #{$color-tokens-border-neutral-light-stroke-divider};
+  --ag-row-border-color: #{$color-tokens-border-neutral-light-stroke-divider};
+  --ag-active-color: #{$color-tokens-surface-primary-default};
+  --ag-wrapper-border: none;
+  --ag-wrapper-border-radius: 0;
+  --ag-cell-horizontal-padding: #{$number-tokens-padding-4};
+
+  // Bordered: vertical lines between columns
+  .ag-cell:not(:last-child),
+  .ag-header-cell:not(:last-child) {
+    border-right: 1px solid var(--ag-border-color);
+  }
+
+  .ag-header-cell-text,
+  .ag-header-group-text {
+    font-size: var(--appcore-table-header-font-size, #{$font-size-6});
+    font-weight: var(--appcore-table-header-font-weight, #{$font-weight-inter-1});
+  }
+
+  .ag-row-selected .ag-cell {
+    color: var(--appcore-table-selected-text, var(--ag-foreground-color));
+  }
+
+  &.appcore-ag-grid-table__grid--borderless {
+    .ag-cell:not(:last-child),
+    .ag-header-cell:not(:last-child) {
+      border-right-color: transparent;
+    }
+  }
+
+  &.appcore-ag-grid-table__grid--striped {
+    --ag-odd-row-background-color: #{$color-tokens-surface-neutral-white-faded};
+  }
+}
+
+// ─── Status Bar ───────────────────────────────────────────────────────────────
+
+.appcore-ag-grid-table__status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $number-tokens-padding-3 $number-tokens-padding-5;
+  border-top: 1px solid $color-tokens-border-neutral-light-stroke-divider;
+  background-color: var(--appcore-table-surface, #{$color-tokens-surface-neutral-white-faded});
+  flex-shrink: 0;
+  font-size: $font-size-14;
+  font-weight: $font-weight-inter-2;
+  line-height: $line-height-14;
+  color: var(--appcore-table-text, #{$color-tokens-content-neutral-disabled});
+}
+
+.appcore-ag-grid-table__status-left {
+  display: flex;
+  align-items: center;
+  gap: $number-tokens-spacing-4;
+}
+
+.appcore-ag-grid-table__status-right {
+  display: flex;
+  align-items: center;
+  gap: $number-tokens-spacing-4;
+}
+
+.appcore-ag-grid-table__row-count {
+  // Row count text
+}
+
+.appcore-ag-grid-table__selected-count {
+  color: $color-tokens-surface-primary-default;
+  font-weight: $font-weight-inter-1;
+}
+
+.appcore-ag-grid-table__pagination-info {
+  // Pagination info
+}
+
+.appcore-ag-grid-table__last-updated {
+  // Last updated timestamp
+}
+
+// ─── Pagination Controls ──────────────────────────────────────────────────────
+
+.appcore-ag-grid-table__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $number-tokens-spacing-2;
+  padding: $number-tokens-padding-3 $number-tokens-padding-5;
+  border-top: 1px solid $color-tokens-border-neutral-light-stroke-divider;
+  background-color: var(--appcore-table-surface, #{$color-tokens-surface-neutral-white-faded});
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.appcore-ag-grid-table__pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid $color-tokens-border-neutral-light-stroke-divider;
+  border-radius: $number-tokens-corner-radius-2;
+  background-color: $color-tokens-surface-neutral-white;
+  color: $color-tokens-content-neutral-heading2-label2-body1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background-color: $color-tokens-surface-neutral-white-hover;
+    border-color: $color-tokens-border-neutral-dark-stroke-divider;
+  }
+
+  &:active:not(:disabled) {
+    background-color: $color-tokens-surface-neutral-white-pressed;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.appcore-ag-grid-table__pagination-page {
+  display: flex;
+  align-items: center;
+  gap: $number-tokens-spacing-2;
+  font-size: $font-size-14;
+  font-weight: $font-weight-inter-2;
+  line-height: $line-height-14;
+  color: var(--appcore-table-text, #{$color-tokens-content-neutral-heading2-label2-body1});
+}
+
+.appcore-ag-grid-table__pagination-input {
+  width: 50px;
+  padding: $number-tokens-padding-1 $number-tokens-padding-2;
+  border: 1.5px solid $color-tokens-border-neutral-light-stroke-divider;
+  border-radius: $number-tokens-corner-radius-1;
+  font-family: $font-inter;
+  font-size: $font-size-14;
+  font-weight: $font-weight-inter-2;
+  line-height: $line-height-14;
+  color: $color-tokens-content-neutral-heading2-label2-body1;
+  text-align: center;
+  background-color: $color-tokens-surface-neutral-white;
+
+  &:focus {
+    outline: none;
+    border-color: $color-tokens-surface-primary-default;
+  }
+}
+
+.appcore-ag-grid-table__pagination-size {
+  padding: $number-tokens-padding-1 $number-tokens-padding-3;
+  border: 1.5px solid $color-tokens-border-neutral-light-stroke-divider;
+  border-radius: $number-tokens-corner-radius-1;
+  font-family: $font-inter;
+  font-size: $font-size-14;
+  font-weight: $font-weight-inter-2;
+  line-height: $line-height-14;
+  color: $color-tokens-content-neutral-heading2-label2-body1;
+  background-color: $color-tokens-surface-neutral-white;
+  cursor: pointer;
+
+  &:focus {
+    outline: none;
+    border-color: $color-tokens-surface-primary-default;
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "_about": "Questions whose answers live in exactly one design*.md file. An agent that did not open that file is unlikely to answer correctly. `accept` is a list of regexes (case-insensitive); any match passes.",
+  "questions": [
+    {
+      "id": "q1",
+      "file": "design.md",
+      "q": "What hex value is the brand blue used for primary actions?",
+      "accept": [
+        "#?0C558C"
+      ]
+    },
+    {
+      "id": "q2",
+      "file": "design.md",
+      "q": "What is the selector of the Badge component, and of the Avatar component (exact spelling)?",
+      "accept": [
+        "app-badge.*AppCore-avatar",
+        "AppCore-avatar.*app-badge"
+      ]
+    },
+    {
+      "id": "q3",
+      "file": "design-foundations.md",
+      "q": "What z-index do uilib Modal and DialogueBox use?",
+      "accept": [
+        "\\b1000\\b"
+      ]
+    },
+    {
+      "id": "q4",
+      "file": "design-foundations.md",
+      "q": "What is the CSS value of the $shadow-card shadow?",
+      "accept": [
+        "0\\s+4px\\s+12px\\s+1px"
+      ]
+    },
+    {
+      "id": "q5",
+      "file": "design-components-inputs.md",
+      "q": "Which Button input and value make a button icon-only?",
+      "accept": [
+        "buttonText\\s*\\]?\\s*=?\\s*[\"'{]?\\s*false"
+      ]
+    },
+    {
+      "id": "q6",
+      "file": "design-components-inputs.md",
+      "q": "Which Button input sets the HTML button type (submit/reset)?",
+      "accept": [
+        "nativeType"
+      ]
+    },
+    {
+      "id": "q7",
+      "file": "design-components-display.md",
+      "q": "What are the three Badge badgeStyle values?",
+      "accept": [
+        "outlined.*toned.*highlighted",
+        "outlined.*highlighted.*toned",
+        "toned.*outlined.*highlighted"
+      ]
+    },
+    {
+      "id": "q8",
+      "file": "design-components-display.md",
+      "q": "Which Header element renders the title, and what must you add for a real page heading?",
+      "accept": [
+        "span.*(h1|heading)",
+        "(h1|heading).*span"
+      ]
+    },
+    {
+      "id": "q9",
+      "file": "design-components-navigation-overlays.md",
+      "q": "What is the pixel size of Modal size 'S'?",
+      "accept": [
+        "640\\s*[x×]\\s*480"
+      ]
+    },
+    {
+      "id": "q10",
+      "file": "design-components-navigation-overlays.md",
+      "q": "What is DialogueBox's default confirmLabel?",
+      "accept": [
+        "^\\W*Button\\W*$"
+      ]
+    },
+    {
+      "id": "q11",
+      "file": "design-patterns.md",
+      "q": "There is no Card component. What padding token or value does a card use?",
+      "accept": [
+        "20\\s*px",
+        "\\$sp-20"
+      ]
+    },
+    {
+      "id": "q12",
+      "file": "design-patterns.md",
+      "q": "What is the max width of the main content area?",
+      "accept": [
+        "1600"
+      ]
+    },
+    {
+      "id": "q13",
+      "file": "design-accessibility-content.md",
+      "q": "Which sample customer name is the 'long name' for testing wrapping?",
+      "accept": [
+        "Contoso Pharmaceuticals International"
+      ]
+    },
+    {
+      "id": "q14",
+      "file": "design-accessibility-content.md",
+      "q": "What minimum target size does WCAG 2.2 require per these docs?",
+      "accept": [
+        "24\\s*[x×]\\s*24"
+      ]
+    },
+    {
+      "id": "q15",
+      "file": "design-prototyping.md",
+      "q": "Which SCSS line gives a prototype stylesheet access to the token aliases?",
+      "accept": [
+        "@use\\s+['\"]prototype-tokens['\"]"
+      ]
+    },
+    {
+      "id": "q16",
+      "file": "design-prototyping.md",
+      "q": "In which folder do prototype files go?",
+      "accept": [
+        "src/stories/prototypes"
+      ]
+    }
+  ]
+}
