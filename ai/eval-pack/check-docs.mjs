@@ -154,13 +154,13 @@ for (const [f, t0] of Object.entries(docs)) {
 }
 
 // ---------- 8. token aliases ----------
-const aliasFile = join(ROOT, 'src/styles/_prototype-tokens.scss');
+const aliasFile = join(ROOT, 'projects/uilib/src/styles/_prototype-tokens.scss');
 if (existsSync(aliasFile)) {
   const alias = readFileSync(aliasFile, 'utf8');
   const defined = new Set([...alias.matchAll(/^\$([a-z0-9-]+):/gm)].map((m) => m[1]));
   const sassVars = new Set();
   for (const f of readdirSync(join(ROOT, 'projects/uilib/src/styles'))) for (const m of readFileSync(join(ROOT, 'projects/uilib/src/styles', f), 'utf8').matchAll(/^\$([a-z0-9-]+):/gm)) sassVars.add(m[1]);
-  for (const m of alias.matchAll(/^\$[a-z0-9-]+:\s*\$([a-z0-9-]+);/gm)) if (!defined.has(m[1]) && !sassVars.has(m[1])) add('ERROR', 'src/styles/_prototype-tokens.scss', `alias points at $${m[1]}, which no token file defines`);
+  for (const m of alias.matchAll(/^\$[a-z0-9-]+:\s*\$([a-z0-9-]+);/gm)) if (!defined.has(m[1]) && !sassVars.has(m[1])) add('ERROR', 'projects/uilib/src/styles/_prototype-tokens.scss', `alias points at $${m[1]}, which no token file defines`);
   const allNames = [...defined, ...sassVars];
   // a mention may be a family prefix such as $color-tokens-surface-error-* or $sp-*
   const known = (name) => defined.has(name) || sassVars.has(name) || allNames.some((v) => v.startsWith(name + '-'));
@@ -171,7 +171,7 @@ if (existsSync(aliasFile)) {
       if (!known(name) && !/^(primitives|color-tokens|number-tokens|typography|font|line-height|letter|paragraph|shadow)-$/.test(name + '-')) add('ERROR', f, `mentions $${name}, which is neither an alias nor a library token`);
     }
   }
-} else add('WARN', 'src/styles/_prototype-tokens.scss', 'alias partial not found');
+} else add('WARN', 'projects/uilib/src/styles/_prototype-tokens.scss', 'alias partial not found');
 
 // ---------- report ----------
 if (process.argv.includes('--json')) console.log(JSON.stringify({ docs: docFiles, components: API.length, findings }, null, 2));

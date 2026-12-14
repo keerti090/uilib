@@ -237,7 +237,7 @@ in your screen, or list "dialog focus management" under `gaps`. Do not swap in `
 | Page sub-navigation | `mat-tab-group` + `mat-tab` | `text-transform: none`, 14px / 500, `$text-secondary`; selected `$primary-main` 600; 2px indicator; bottom 1px `$divider` |
 | Overflow menu | `mat-menu` + `mat-menu-item` | 14px items, 8px radius panel, card shadow, 20px icons, destructive item in `$error-main` |
 | Side panel / filters | `mat-sidenav` (end position) | 400–480px wide, header row with title (20px) + close, footer with Cancel / Apply |
-| Pagination | `mat-paginator` | Small, brand blue, placed bottom-end of tables |
+| Pagination | `mat-paginator` | Small, brand blue; not for data grids, `appcore-ag-grid-table` has its own pager |
 | Tooltip | `matTooltip` | Required on every icon-only button; short text, sentence case |
 | Toast | `MatSnackBar` | Bottom-start, auto-hide 5s, one at a time |
 | Accordion | `mat-accordion` + `mat-expansion-panel` | Flat, 1px `$divider` border, 8px radius |

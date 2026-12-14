@@ -7,7 +7,7 @@
 > inventing a component (rule 10). Every prototype ends with a component manifest.
 
 Header, Icon, Badge, BadgeIndicator, Avatar, AvatarGroup, DescriptionList, ProgressStepper, TreeView,
-ColumnManager, Alert, Banner, and the loaders (InlineLoader, InlineLoaderWithText, ContentLoaderDots,
+ColumnManager, AgGridTable, Alert, Banner, and the loaders (InlineLoader, InlineLoaderWithText, ContentLoaderDots,
 PageLoader, Overlay).
 
 All are standalone Angular components: add the class to your component's `imports`, then use the selector shown under each
@@ -373,6 +373,164 @@ search row, select-all row with "x of y" count, group headers on `$gray-30` with
 and count, column rows with drag handle + checkbox + label (locked columns show `lock`), footer with Cancel / Apply.
 
 Open it from a "Columns" (`view_column`) button in the table toolbar, anchored with a Material menu or CDK overlay.
+
+---
+
+## AgGridTable
+
+The data grid: a wrapper around AG Grid Community 32 with a toolbar, column chooser, CSV export, pager and loading, empty and error states.
+
+**`<appcore-ag-grid-table>`** · class `AgGridTableComponent` · standalone.
+
+| Input | Type / values | Default | Notes |
+| --- | --- | --- | --- |
+| `rowData` | T[] | `[]` | Assign a new array to update; mutating the old one does nothing |
+| `columnDefs` | `AgGridTableColumn<T>[]` | `[]` | AG Grid `ColDef`; `children` makes header groups |
+| `defaultColDef` | `Partial<ColDef<T>>` |  | Applied to every column |
+| `gridOptions` | `GridOptions<T>` | `{}` | Any other AG Grid option; read once. Inputs win over it |
+| `height` | CSS length | `'500px'` | Height of the whole component, toolbar included |
+| `title` | `string` | `''` | Toolbar title |
+| `subtitle` | `string` | `''` | Next to the title |
+| `pagination` | `boolean` | `false` |  |
+| `paginationPageSize` | `number` | `20` |  |
+| `paginationPageSizeSelector` | `number[]` | `[10, 20, 50, 100]` | Choices in the rows-per-page select |
+| `rowSelection` | `'single'` \| `'multiple'` \| AG Grid object | single | Strings show no checkboxes; `{ mode: 'multiRow' }` shows them |
+| `compact` | `boolean` | `false` | 32px rows and header instead of 40px |
+| `striped` | `boolean` | `false` |  |
+| `bordered` | `boolean` | `true` | Vertical column lines |
+| `loading` | `boolean` | `false` | Spinner over the grid |
+| `loadingText` | `string` | `''` | Falls back to "Loading..." |
+| `error` | `string` | `''` | Non-empty shows the error state |
+| `showRetry` | `boolean` | `true` | Retry button in the error state |
+| `emptyText` | `string` | `''` | Shown when `rowData` is empty |
+| `emptyAction` | `{ label, handler }` \| `null` | `null` | Button in the empty state |
+| `showToolbar` | `boolean` | `true` |  |
+| `showColumnManager` | `boolean` | `true` | "Columns" button, opens `appcore-column-manager` |
+| `showExport` | `boolean` | `true` | "Export" menu (CSV) |
+| `showExcelExport` | `boolean` | `false` | Needs `ag-grid-enterprise` |
+| `showRefresh` | `boolean` | `true` | Only emits `(refresh)`; you reload the data |
+| `customToolbarActions` | `{ id, label, handler, icon?, primary?, disabled?, showLabel? }[]` | `[]` | Extra toolbar buttons; `label` is text only with `showLabel` |
+| `showStatusBar` | `boolean` | `true` | Row and selection counts |
+| `lastUpdated` | `string` | `''` | "Updated …" in the status bar |
+| `showPaginationControls` | `boolean` | `true` | Pager under the grid |
+| `theme` | `AgGridTableTheme` |  | Colour and type override; leave unset for uilib styling |
+
+| Output | Emits | Notes |
+| --- | --- | --- |
+| `(gridReady)` | `GridReadyEvent` | Keep `event.api` for direct AG Grid calls |
+| `(selectionChanged)` | `SelectionChangedEvent` | `event.api.getSelectedRows()` |
+| `(rowClicked)` | `RowClickedEvent` |  |
+| `(cellClicked)` | `CellClickedEvent` |  |
+| `(cellValueChanged)` | `CellValueChangedEvent` | After an inline edit |
+| `(sortChanged)` | `SortChangedEvent` |  |
+| `(filterChanged)` | `FilterChangedEvent` |  |
+| `(paginationChanged)` | `PaginationChangedEvent` |  |
+| `(refresh)` | `void` | Refresh button |
+| `(retry)` | `void` | Retry button in the error state |
+| `(exportCsvEvent)` | `void` | After a CSV export |
+| `(exportExcelEvent)` | `void` | After an Excel export |
+| `(columnManagerChange)` | `AgGridTableColumn<T>[]` | After Apply in the column panel |
+
+```html
+<appcore-ag-grid-table
+  title="Customers"
+  height="560px"
+  [rowData]="customers"
+  [columnDefs]="columns"
+  [pagination]="true"
+  [paginationPageSize]="20"
+  [loading]="loading"
+  [error]="loadError"
+  emptyText="No customers match your filters"
+  (rowClicked)="open($event.data)"
+  (refresh)="reload()"
+  (retry)="reload()">
+</appcore-ag-grid-table>
+```
+
+Columns must be typed, otherwise `field: string` fails the strict template check. A status badge or any other
+uilib component in a cell needs a small cell renderer:
+
+```ts
+import { Component } from '@angular/core';
+import { ICellRendererAngularComp } from 'ag-grid-angular';
+import { ICellRendererParams } from 'ag-grid-community';
+import { AgGridTableColumn, BadgeComponent } from 'uilib';
+
+@Component({
+  standalone: true,
+  imports: [BadgeComponent],
+  template: `<app-badge [label]="status" [type]="status === 'Active' ? 'Success' : 'Warning'" badgeStyle="Toned" size="S"></app-badge>`,
+})
+export class StatusCellComponent implements ICellRendererAngularComp {
+  status = '';
+  agInit(params: ICellRendererParams): void { this.status = params.value; }
+  refresh(params: ICellRendererParams): boolean { this.agInit(params); return true; }
+}
+
+export const columns: AgGridTableColumn[] = [
+  { field: 'name', headerName: 'Customer', flex: 1, filter: 'agTextColumnFilter' },
+  { field: 'status', cellRenderer: StatusCellComponent },
+  { field: 'mrr', headerName: 'MRR', type: 'rightAligned', valueFormatter: p => `$${p.value.toLocaleString('en-US')}` },
+];
+```
+
+Methods (via `@ViewChild`): `getGridApi()`, `getSelectedRows()`, `selectAll()`, `deselectAll()`, `setRowData(rows)`, `addRowData(rows)`, `updateRowData(rows)`, `removeRowData(rows)`, `refreshGrid()`, `autoSizeColumns()`, `setColumnVisible(id, visible)`, `setColumnPinned(id, side)`.
+
+Setup in the host app: `ag-grid-angular` and `ag-grid-community` 32 are peer dependencies; the AG Grid styles ship
+inside the component, so add no AG Grid CSS. Load the Inter and Material Symbols Rounded fonts. AG Grid adds roughly
+1 MB to the bundle, so a new Angular app needs a higher `initial` budget in `angular.json`.
+
+Limits:
+
+- Row grouping, tree data, master / detail, pivot, range selection, set filters, server-side rows and Excel export need
+  the paid `ag-grid-enterprise` package, which uilib does not include. List them under `gaps`.
+- Toolbar, pager and status text is hard-coded English.
+- No small-screen layout: columns scroll horizontally.
+- The empty state follows `rowData`. A column filter that matches nothing leaves the grid blank.
+- `pivotSuppressAutoColumn` has no effect.
+
+Remaining inputs, passed to the AG Grid option of the same name when set (see the AG Grid 32 docs):
+
+|  |  |  |  |
+| --- | --- | --- | --- |
+| `rowMultiSelectWithClick` | `suppressRowClickSelection` | `suppressCellFocus` | `animateRows` |
+| `enableCellTextSelection` | `ensureDomOrder` | `suppressColumnVirtualisation` | `suppressRowVirtualisation` |
+| `rowHeight` | `headerHeight` | `rowBuffer` | `maxBlocksInCache` |
+| `cacheBlockSize` | `infiniteInitialRowCount` | `maxConcurrentDatasourceRequests` | `cacheOverflowSize` |
+| `rowModelType` | `datasource` | `getRowId` | `getRowHeight` |
+| `isRowSelectable` | `isRowMaster` | `masterDetail` | `detailCellRenderer` |
+| `detailRowHeight` | `detailRowAutoHeight` | `keepDetailRows` | `keepDetailRowsCount` |
+| `treeData` | `getDataPath` | `groupDefaultExpanded` | `groupDisplayType` |
+| `groupIncludeFooter` | `groupIncludeTotalFooter` | `groupSelectsChildren` | `groupSelectsFiltered` |
+| `showOpenedGroup` | `groupRemoveSingleChildren` | `groupRemoveLowestSingleChildren` | `groupHideOpenParents` |
+| `autoGroupColumnDef` | `rowGroupPanelShow` | `pivotPanelShow` | `pivotMode` |
+| `pivotColumnGroupTotals` | `pivotRowTotals` | `pivotSuppressAutoColumn` | `suppressAggFuncInHeader` |
+| `aggFuncs` | `functionsReadOnly` | `enableRangeSelection` | `enableRangeHandle` |
+| `enableFillHandle` | `suppressClearOnFillReduction` | `suppressCopyRowsToClipboard` | `suppressLastEmptyLineOnPaste` |
+| `clipboardDelimiter` | `suppressClipboardApi` | `suppressFocusAfterRefresh` | `suppressScrollOnNewData` |
+| `suppressPropertyNamesCheck` | `suppressTouch` | `suppressAsyncEvents` | `suppressBrowserResizeObserver` |
+| `suppressMiddleClickScrolls` | `suppressPreventDefaultOnMouseWheel` | `suppressMenuHide` | `suppressColumnMoveAnimation` |
+| `suppressRowHoverHighlight` | `suppressRowTransform` | `suppressDragLeaveHidesColumns` | `suppressFieldDotNotation` |
+| `suppressChangeDetection` | `suppressCsvExport` | `suppressExcelExport` | `excelStyles` |
+| `defaultCsvExportParams` | `defaultExcelExportParams` | `localeText` | `rowClass` |
+| `rowClassRules` | `rowStyle` | `getRowStyle` | `getRowClass` |
+
+Remaining outputs, each emitting the AG Grid event of the same name:
+
+|  |  |  |  |
+| --- | --- | --- | --- |
+| `(gridPreDestroyed)` | `(gridSizeChanged)` | `(viewportChanged)` | `(bodyScroll)` |
+| `(componentStateChanged)` | `(firstDataRendered)` | `(modelUpdated)` | `(virtualRowRemoved)` |
+| `(rowDoubleClicked)` | `(cellDoubleClicked)` | `(cellMouseDown)` | `(cellMouseOver)` |
+| `(cellMouseOut)` | `(cellContextMenu)` | `(cellKeyDown)` | `(cellFocused)` |
+| `(cellEditingStarted)` | `(cellEditingStopped)` | `(rowSelected)` | `(columnResized)` |
+| `(columnMoved)` | `(columnVisible)` | `(columnPinned)` | `(columnGroupOpened)` |
+| `(columnRowGroupChanged)` | `(columnPivotChanged)` | `(columnValueChanged)` | `(columnEverythingChanged)` |
+| `(newColumnsLoaded)` | `(displayedColumnsChanged)` | `(filterModified)` | `(rowGroupOpened)` |
+| `(pivotModeChanged)` | `(dragStarted)` | `(dragStopped)` | `(rowDragEnter)` |
+| `(rowDragLeave)` | `(rowDragMove)` | `(rowDragEnd)` | `(tooltipShow)` |
+| `(tooltipHide)` | `(contextMenu)` |  |  |
 
 ---
 

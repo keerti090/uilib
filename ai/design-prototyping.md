@@ -119,8 +119,8 @@ The Storybook story renders it with `moduleMetadata({ imports: [ScreenComponent]
   or a string where a union type is expected is a compile error.
 - Style your own markup with SCSS and the aliases in `prototype-tokens`. No raw hex, no `::ng-deep` into library components,
   no Tailwind or Bootstrap.
-- Layout and missing pieces: plain semantic elements styled with tokens, or Angular Material (`mat-table`, `mat-tab-group`,
-  `matTooltip`, `mat-menu`, `mat-paginator`, `MatSnackBar`). Do not use Material for anything uilib already wraps.
+- Layout and missing pieces: plain semantic elements styled with tokens, or Angular Material (`mat-tab-group`,
+  `matTooltip`, `mat-menu`, `MatSnackBar`). Do not use Material for anything uilib already wraps.
 - Keep mock data in a constant on the component class (or `mock-data.ts`); use the sample content in
   [design-accessibility-content.md](design-accessibility-content.md).
 - Make interactions real enough to test: class fields for filters, tabs, selection, dialogs and form validation

@@ -140,17 +140,20 @@ appcore-header H1 "Customers"  (subtitle: "128 customers")        [Export] [+ Ad
 └────────────────────────────────────────────────────────────────┘
 ```
 
-- Use Material `mat-table` (or a semantic `<table>`) inside a `.card`, restyled with tokens: header row 14px / 600 on `$bg-page`, rows 48px
-  (52px comfortable / 40px compact), 1px `$divider` lines, hover `$bg-hover`, selected `$primary-light`.
+- Use `appcore-ag-grid-table` (see [AgGridTable](design-components-display.md#aggridtable)). It brings the header, rows,
+  sorting, column filters, column chooser, CSV export, pager and row count, so do not build those again around it.
+  Put page actions in `appcore-header`, or in the grid's `customToolbarActions` when they act on the rows.
 - First column = object name as a `$primary-main` link (500). Numbers right-aligned (`text-align: end`), tabular figures.
 - Status column: `app-badge badgeStyle="Toned" size="S"` or `app-badge-indicator` dot + label.
+- Status, avatars and row menus inside grid cells are cell renderer components.
 - People: `AppCore-avatar size="XS"` / `appcore-avatar-group size="XS" [max]="3"` (not in `public-api.ts` yet, see design.md).
 - Row actions: `more_vert` icon (`appcore-button` icon-only, `type="tertiary"`) → `mat-menu`. Bulk actions appear when rows are selected
   (a selection bar showing "n selected" with `appcore-button`s; `appcore-actionbar` emits no events).
-- Filter bar: search `appcore-input size="small" prefixIconName="search" type="prefix-suffix"`, `appcore-combobox size="sm"`
-  filters, "Clear all" link button, `appcore-column-manager` behind a `view_column` icon button.
-- Active filters: removable chips (`mat-chip-row`, restyled with `$primary-light` fill). uilib has no removable chip: list it under `gaps`.
-- Pagination bottom-end (`mat-paginator`); show "1–25 of 312". Keep the header row sticky for long tables.
+- Filters: column filters (`filter: 'agTextColumnFilter'`) cover most needs. For page-level search or filters, put
+  `appcore-input size="small" prefixIconName="search" type="prefix-suffix"` and `appcore-combobox size="sm"` above the grid
+  and pass it the filtered `rowData`.
+- Active page-level filters: removable chips (`mat-chip-row`, restyled with `$primary-light` fill). uilib has no removable chip: list it under `gaps`.
+- Pagination: `[pagination]="true"`. Do not add `mat-paginator`.
 - Mobile (< `$bp-md`): turn each row into a stacked card (name + status badge on the first line, `appcore-description-list size="S"` below).
 
 ---

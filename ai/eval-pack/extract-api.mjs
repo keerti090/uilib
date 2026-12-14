@@ -33,7 +33,7 @@ for (const rel of allFiles) {
   for (const [n, v] of Object.entries(aliases)) if (/[{]/.test(v) || /\[\]/.test(v)) shapes[n] = v;
   const inputs = []; const outputs = [];
   // @Input() name[!?][: type] [= default];   (single line)  — also  @Input() set name(v: T)
-  for (const m of src.matchAll(/@Input\([^)]*\)\s*(?:set\s+)?(\w+)\s*(?:\(([^)]*)\))?\s*(?:[!?])?\s*(?::\s*([^=;{]+?))?\s*(?:=\s*([^;]+?))?\s*(?:;|\{)/g)) {
+  for (const m of src.matchAll(/@Input\([^)]*\)\s*(?:set\s+)?(\w+)\s*(?:\(([^)]*)\))?\s*(?:[!?])?\s*(?::\s*((?:=>|[^=;{])+?))?\s*(?:=(?!>)\s*([^;]+?))?\s*(?:;|\{)/g)) {
     const type = (m[3] ?? (m[2] ? m[2].split(':')[1] : '') ?? '').trim();
     let def = m[4]?.trim().replace(/\s+/g, ' ');
     if (def && /[\[{(]$/.test(def)) def = '(see source)'; // multi-line default
@@ -41,7 +41,7 @@ for (const rel of allFiles) {
     const rt = resolve(ty);
     inputs.push({ name: m[1], type: ty, ...(rt && rt !== ty ? { resolved: rt } : {}), literals: rt ? [...rt.matchAll(/'([^']+)'/g)].map((x) => x[1]) : [], default: def });
   }
-  for (const m of src.matchAll(/@Output\([^)]*\)\s*(\w+)\s*(?::\s*[^=]+)?=\s*new EventEmitter<([^>]*)>/g)) outputs.push({ name: m[1], emits: m[2].trim() || 'void' });
+  for (const m of src.matchAll(/@Output\([^)]*\)\s*(\w+)\s*(?::\s*[^=]+)?=\s*new EventEmitter<((?:[^<>]|<(?:[^<>]|<[^<>]*>)*>)*)>/g)) outputs.push({ name: m[1], emits: m[2].trim() || 'void' });
   // content-projection slots: <ng-content select="[x]"> (named) and bare <ng-content> (default)
   const slots = [...src.matchAll(/<ng-content(?:\s+select=["']([^"']+)["'])?\s*>/g)].map((m) => m[1] ?? '(default)');
   const imports = [...(dec[1].match(/imports:\s*\[([^\]]*)\]/)?.[1] ?? '').matchAll(/(\w+Component)/g)].map((x) => x[1]);

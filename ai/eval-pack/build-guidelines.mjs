@@ -27,6 +27,7 @@ This file is a condensed copy of the full docs in \`ai/design*.md\` (generated, 
 Library components are standalone: add each class to the \`imports\` of your screen component and import it from \`'uilib'\`
 (\`AvatarComponent\` / \`AvatarGroupComponent\` are not exported from the package entry point). Style your own markup in SCSS that
 starts with \`@use 'prototype-tokens' as *;\` (aliases such as \`$primary-main\`, \`$text-secondary\`, \`$sp-16\`, \`$radius\`).
+The aliases ship in the package: add \`"stylePreprocessorOptions": { "includePaths": ["node_modules/uilib/styles"] }\` to the build options in \`angular.json\`.
 Add the Inter and Material Symbols Rounded font links to the host page. If the packages cannot be installed, say so and
 write plain HTML + CSS with the colours and sizes below, keeping the uilib selector and input names, and mark the result "route B".
 `);

@@ -6,6 +6,9 @@
       "title": "Customers list page",
       "brief": "Build a single Angular screen (one standalone component): the Customers list page of the reseller portal for an account manager who needs to find a customer and act on it. Include the app top bar with 'Customers' active, a trail back to Home, the page title with an 'Add customer' action, a search field, a filter for status (All / Active / Suspended / Pending), a table of 8 customers (name, ID, status label, active subscriptions, monthly revenue, row actions), a way to delete a customer with a confirmation that names the customer, an empty state for no search results, and the legal footer.",
       "expect": {
+        "data table": [
+          "AgGridTable"
+        ],
         "top app bar": [
           "NavBar"
         ],

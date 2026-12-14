@@ -115,4 +115,4 @@ instead of uilib, raw hex, direction properties and compiler errors, but have no
 | `avatar-entry.ts` | Lets `import … from 'uilib/avatar'` resolve (Avatar is not in the package entry point) |
 | `build-guidelines.mjs` | Regenerates `ai/figma-make-guidelines.md`, a single-file copy of the docs for Figma Make and chat tools. Re-run after editing any `design*.md` |
 
-The prototype SCSS alias partial is `src/styles/_prototype-tokens.scss`.
+The prototype SCSS alias partial is `projects/uilib/src/styles/_prototype-tokens.scss`.

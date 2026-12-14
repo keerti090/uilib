@@ -3,5 +3,12 @@
   "dest": "../../dist/uilib",
   "lib": {
     "entryFile": "src/public-api.ts"
-  }
+  },
+  "assets": [
+    {
+      "glob": "**/*.scss",
+      "input": "src/styles",
+      "output": "styles"
+    }
+  ]
 }

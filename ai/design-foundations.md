@@ -11,7 +11,7 @@ Tokens, scales and global styles. Source: `projects/uilib/src/styles/_primitives
 
 How to reference a token, from best to last resort:
 
-1. **Alias** from `src/styles/_prototype-tokens.scss`: `@use 'prototype-tokens' as *;` then `color: $text-secondary`, `background: $primary-light`,
+1. **Alias** from `projects/uilib/src/styles/_prototype-tokens.scss` (`uilib/styles` in the package): `@use 'prototype-tokens' as *;` then `color: $text-secondary`, `background: $primary-light`,
    `border-color: $divider`, `padding: $sp-16`, `@include type($typography-label-sm)`, `@include focus-ring`.
    Each alias points at a real library token (the checker verifies this).
 2. **Library token** (full name), when no alias exists: `$color-tokens-surface-primary-hover`, `$primitives-colors-others-pink-dark`.

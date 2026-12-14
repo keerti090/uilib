@@ -20,7 +20,7 @@ match; selectors, inputs / outputs and styling mechanics do not. Do not mix the 
 | [design.md](design.md) | The rules that apply to every prototype (this file). Always load it. |
 | [design-foundations.md](design-foundations.md) | Colors, type scale, spacing, radius, shadows, icons, breakpoints, z-index, motion, and how to reach each as an SCSS variable. |
 | [design-components-inputs.md](design-components-inputs.md) | Button, ActionBar, Input, Combobox, Checkbox, Radio, Toggle, SegmentedControl, NumericStepper, Date / Range / Month pickers. |
-| [design-components-display.md](design-components-display.md) | Header, Icon, Badge, BadgeIndicator, Avatar, AvatarGroup, DescriptionList, ProgressStepper, TreeView, ColumnManager, Alert, Banner, Loaders. |
+| [design-components-display.md](design-components-display.md) | Header, Icon, Badge, BadgeIndicator, Avatar, AvatarGroup, DescriptionList, ProgressStepper, TreeView, ColumnManager, AgGridTable (data grid), Alert, Banner, Loaders. |
 | [design-components-navigation-overlays.md](design-components-navigation-overlays.md) | NavBar, SideNavBar, Breadcrumb, Footer, Modal, DialogueBox, Overlay, PageLoader. |
 | [design-patterns.md](design-patterns.md) | Page shells and screen recipes: dashboard, list/table, detail, form, settings, auth, wizard, empty/loading/error states. |
 | [design-accessibility-content.md](design-accessibility-content.md) | Accessibility rules, RTL, i18n, writing style and copy patterns. |
@@ -49,8 +49,9 @@ never color alone. Layouts are grid-based, information-rich, and responsive down
   **outputs** (`(valueChange)="…"`). Both are listed per component and in `ai/api.json`.
 - Slots use **content projection** with attribute selectors (`<div buttonSet>…</div>` inside `appcore-header`).
 - Styling for your own markup is SCSS using **token aliases**: `@use 'prototype-tokens' as *;` then
-  `color: $text-secondary; padding: $sp-16;`. The aliases live in `src/styles/_prototype-tokens.scss` and each one
-  points at a real token in `projects/uilib/src/styles`.
+  `color: $text-secondary; padding: $sp-16;`. The aliases live in `projects/uilib/src/styles/_prototype-tokens.scss` and ship in the package;
+  each one points at a real token next to it. In an app that installs uilib, add the folder to the build options in
+  `angular.json` so the `@use` resolves: `"stylePreprocessorOptions": { "includePaths": ["node_modules/uilib/styles"] }`.
 - **Selector prefixes are not uniform.** Most are `appcore-*`; several are `app-*` (`app-badge`, `app-icon`,
   `app-nav-bar`, `app-footer`, `app-breadcrumb`…); one is `AppCore-avatar` (mixed case, exactly as written).
   Copy selectors from the inventory below. Never guess a prefix.
@@ -60,8 +61,8 @@ never color alone. Layouts are grid-based, information-rich, and responsive down
 ## Non-negotiable rules
 
 1. **Use the library components first.** If a component exists in uilib, use it with its inputs (`type`, `size`,
-   `label`, `badgeStyle`…). For anything not wrapped, use Angular Material (`mat-tab-group`, `mat-table`,
-   `matTooltip`, `mat-menu`, `mat-paginator`, `MatSnackBar`, `mat-accordion`, `mat-progress-bar`…) styled with
+   `label`, `badgeStyle`…). For anything not wrapped, use Angular Material (`mat-tab-group`,
+   `matTooltip`, `mat-menu`, `MatSnackBar`, `mat-accordion`, `mat-progress-bar`…) styled with
    the token aliases. Never hand-draw a button, input, checkbox, etc.
 2. **Token aliases only.** Colors come from `prototype-tokens` (`$primary-main`, `$text-secondary`, `$gray-30`,
    `$success-light`…), never raw hex / rgb in templates or SCSS. Spacing uses `$sp-4 … $sp-32`; radius `$radius`.
@@ -109,6 +110,7 @@ components are custom-built (`—`).
 | Label / value pairs | `DescriptionListComponent` | `appcore-description-list` (+ `appcore-description-item`) | — |
 | Multi-step progress | `ProgressStepperComponent` | `app-progress-stepper` | — |
 | Hierarchy | `TreeViewComponent` | `app-tree-view` (+ `app-tree-view-item`) | `MatTreeModule` |
+| Data table / grid (sort, filter, paging, selection, export) | `AgGridTableComponent` | `appcore-ag-grid-table` | AG Grid Community |
 | Table column chooser | `ColumnManagerComponent` | `appcore-column-manager` | — |
 | Inline message | `AlertComponent` | `appcore-alert` | — |
 | Page-level message strip | `BannerComponent` | `appcore-banner` | — |
@@ -121,13 +123,13 @@ components are custom-built (`—`).
 | Confirmation | `DialogueBoxComponent` | `appcore-dialogue-box` | — |
 
 Not in the library (use Angular Material or plain HTML, styled with tokens): Tabs (`mat-tab-group`),
-Table / DataGrid (`mat-table`), Tooltip (`matTooltip`), Menu (`mat-menu`), Pagination (`mat-paginator`),
+Tooltip (`matTooltip`), Menu (`mat-menu`), Pagination outside the data grid (`mat-paginator`),
 Snackbar / toast (`MatSnackBar`), Card (a `<section>` with the card styles in design-patterns.md),
 Accordion (`mat-accordion`), Drawer (`mat-sidenav`), Skeleton (CSS placeholder, no Material equivalent),
 progress bar (`mat-progress-bar`), Chip input.
 
 > Angular Material's own theme in `styles.scss` is the stock **indigo / pink** M2 palette, not uilib blue. Any
-> Material component you use directly (tabs, table, paginator…) must be restyled with token aliases, or it will
+> Material component you use directly (tabs, menu, paginator…) must be restyled with token aliases, or it will
 > show indigo. This is a known gap, not something to copy.
 
 ---
@@ -140,6 +142,7 @@ Verified from the source. Prototypes built with the library will show them.
 | --- | --- | --- |
 | `AvatarComponent`, `AvatarGroupComponent` | Exist in `lib/avatar/` but are **not exported** from `public-api.ts` | Import by file path in this repo; flag as a gap if the screen ships as a package |
 | Accessible labels | Hard-coded English in templates (`aria-label="Close"` on Modal / Alert / DialogueBox, `"Clear"`, `"More information"`, `"Increment"`…); no inputs to change them | Fine for English prototypes; list "label not localizable" under `gaps` if the screen must be translated |
+| Data grid | `appcore-ag-grid-table` has hard-coded English toolbar text and no small-screen layout; grouping, pivot, tree data and Excel export need `ag-grid-enterprise` | Type columns as `AgGridTableColumn[]`; list enterprise needs under `gaps` |
 | Selector prefixes | `appcore-*`, `app-*` and `AppCore-avatar` | Copy from the inventory |
 | Button `hover` / `pressed` states | Forced states exist for Storybook only | Never set them in a prototype |
 | Header `actions` | There is no `actions` input; actions go in the `buttonSet`, `iconButton1-3`, `actionBar`, `comboButton` slots | See [design-components-display.md](design-components-display.md#header) |
@@ -169,6 +172,7 @@ Outputs are `EventEmitter`s named without an `on` prefix: `(valueChange)`, `(che
 | `<appcore-button (onClick)="save()">` | `<appcore-button (buttonClick)="save()">` (the output is `buttonClick`) |
 | `<appcore-badge …>` | `<app-badge …>` (check the selector in the inventory) |
 | `<appcore-button [disabled]="true">` | `<appcore-button state="disabled">` (the button has no `disabled` input) |
+| A hand-built `<table>` or `mat-table` for a data list | `appcore-ag-grid-table` |
 | Two `primary` buttons in one toolbar | One `primary`, the rest `secondary` / `tertiary` |
 | A red border as the only error signal | Red border + message text + icon |
 | `<my-badge>` that copies Badge | Use `app-badge`; if it cannot do the job, record a gap |
@@ -184,7 +188,7 @@ check that every prototype draws on the same components.
 {
   "components": [
     { "need": "status label", "component": "BadgeComponent", "selector": "app-badge", "source": "uilib", "docRef": "design-components-display.md#badge" },
-    { "need": "data table", "component": "MatTableModule", "selector": "mat-table", "source": "@angular/material", "docRef": "design.md#component-inventory-quick-reference" }
+    { "need": "data table", "component": "AgGridTableComponent", "selector": "appcore-ag-grid-table", "source": "uilib", "docRef": "design-components-display.md#aggridtable" }
   ],
   "gaps": ["Inline sparkline chart: not in uilib or Material; used a simple SVG with role=\"img\""]
 }

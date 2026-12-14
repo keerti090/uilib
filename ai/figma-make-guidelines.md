@@ -9,6 +9,7 @@ This file is a condensed copy of the full docs in `ai/design*.md` (generated, do
 Library components are standalone: add each class to the `imports` of your screen component and import it from `'uilib'`
 (`AvatarComponent` / `AvatarGroupComponent` are not exported from the package entry point). Style your own markup in SCSS that
 starts with `@use 'prototype-tokens' as *;` (aliases such as `$primary-main`, `$text-secondary`, `$sp-16`, `$radius`).
+The aliases ship in the package: add `"stylePreprocessorOptions": { "includePaths": ["node_modules/uilib/styles"] }` to the build options in `angular.json`.
 Add the Inter and Material Symbols Rounded font links to the host page. If the packages cannot be installed, say so and
 write plain HTML + CSS with the colours and sizes below, keeping the uilib selector and input names, and mark the result "route B".
 
@@ -29,8 +30,9 @@ never color alone. Layouts are grid-based, information-rich, and responsive down
   **outputs** (`(valueChange)="…"`). Both are listed per component and in `ai/api.json`.
 - Slots use **content projection** with attribute selectors (`<div buttonSet>…</div>` inside `appcore-header`).
 - Styling for your own markup is SCSS using **token aliases**: `@use 'prototype-tokens' as *;` then
-  `color: $text-secondary; padding: $sp-16;`. The aliases live in `src/styles/_prototype-tokens.scss` and each one
-  points at a real token in `projects/uilib/src/styles`.
+  `color: $text-secondary; padding: $sp-16;`. The aliases live in `projects/uilib/src/styles/_prototype-tokens.scss` and ship in the package;
+  each one points at a real token next to it. In an app that installs uilib, add the folder to the build options in
+  `angular.json` so the `@use` resolves: `"stylePreprocessorOptions": { "includePaths": ["node_modules/uilib/styles"] }`.
 - **Selector prefixes are not uniform.** Most are `appcore-*`; several are `app-*` (`app-badge`, `app-icon`,
   `app-nav-bar`, `app-footer`, `app-breadcrumb`…); one is `AppCore-avatar` (mixed case, exactly as written).
   Copy selectors from the inventory below. Never guess a prefix.
@@ -38,8 +40,8 @@ never color alone. Layouts are grid-based, information-rich, and responsive down
 ## Non-negotiable rules
 
 1. **Use the library components first.** If a component exists in uilib, use it with its inputs (`type`, `size`,
-   `label`, `badgeStyle`…). For anything not wrapped, use Angular Material (`mat-tab-group`, `mat-table`,
-   `matTooltip`, `mat-menu`, `mat-paginator`, `MatSnackBar`, `mat-accordion`, `mat-progress-bar`…) styled with
+   `label`, `badgeStyle`…). For anything not wrapped, use Angular Material (`mat-tab-group`,
+   `matTooltip`, `mat-menu`, `MatSnackBar`, `mat-accordion`, `mat-progress-bar`…) styled with
    the token aliases. Never hand-draw a button, input, checkbox, etc.
 2. **Token aliases only.** Colors come from `prototype-tokens` (`$primary-main`, `$text-secondary`, `$gray-30`,
    `$success-light`…), never raw hex / rgb in templates or SCSS. Spacing uses `$sp-4 … $sp-32`; radius `$radius`.
@@ -68,6 +70,7 @@ Verified from the source. Prototypes built with the library will show them.
 | --- | --- | --- |
 | `AvatarComponent`, `AvatarGroupComponent` | Exist in `lib/avatar/` but are **not exported** from `public-api.ts` | Import by file path in this repo; flag as a gap if the screen ships as a package |
 | Accessible labels | Hard-coded English in templates (`aria-label="Close"` on Modal / Alert / DialogueBox, `"Clear"`, `"More information"`, `"Increment"`…); no inputs to change them | Fine for English prototypes; list "label not localizable" under `gaps` if the screen must be translated |
+| Data grid | `appcore-ag-grid-table` has hard-coded English toolbar text and no small-screen layout; grouping, pivot, tree data and Excel export need `ag-grid-enterprise` | Type columns as `AgGridTableColumn[]`; list enterprise needs under `gaps` |
 | Selector prefixes | `appcore-*`, `app-*` and `AppCore-avatar` | Copy from the inventory |
 | Button `hover` / `pressed` states | Forced states exist for Storybook only | Never set them in a prototype |
 | Header `actions` | There is no `actions` input; actions go in the `buttonSet`, `iconButton1-3`, `actionBar`, `comboButton` slots | See [design-components-display.md](design-components-display.md#header) |
@@ -95,6 +98,7 @@ Outputs are `EventEmitter`s named without an `on` prefix: `(valueChange)`, `(che
 | `<appcore-button (onClick)="save()">` | `<appcore-button (buttonClick)="save()">` (the output is `buttonClick`) |
 | `<appcore-badge …>` | `<app-badge …>` (check the selector in the inventory) |
 | `<appcore-button [disabled]="true">` | `<appcore-button state="disabled">` (the button has no `disabled` input) |
+| A hand-built `<table>` or `mat-table` for a data list | `appcore-ag-grid-table` |
 | Two `primary` buttons in one toolbar | One `primary`, the rest `secondary` / `tertiary` |
 | A red border as the only error signal | Red border + message text + icon |
 | `<my-badge>` that copies Badge | Use `app-badge`; if it cannot do the job, record a gap |
@@ -124,6 +128,7 @@ components are custom-built (`—`).
 | Label / value pairs | `DescriptionListComponent` | `appcore-description-list` (+ `appcore-description-item`) | — |
 | Multi-step progress | `ProgressStepperComponent` | `app-progress-stepper` | — |
 | Hierarchy | `TreeViewComponent` | `app-tree-view` (+ `app-tree-view-item`) | `MatTreeModule` |
+| Data table / grid (sort, filter, paging, selection, export) | `AgGridTableComponent` | `appcore-ag-grid-table` | AG Grid Community |
 | Table column chooser | `ColumnManagerComponent` | `appcore-column-manager` | — |
 | Inline message | `AlertComponent` | `appcore-alert` | — |
 | Page-level message strip | `BannerComponent` | `appcore-banner` | — |
@@ -136,13 +141,13 @@ components are custom-built (`—`).
 | Confirmation | `DialogueBoxComponent` | `appcore-dialogue-box` | — |
 
 Not in the library (use Angular Material or plain HTML, styled with tokens): Tabs (`mat-tab-group`),
-Table / DataGrid (`mat-table`), Tooltip (`matTooltip`), Menu (`mat-menu`), Pagination (`mat-paginator`),
+Tooltip (`matTooltip`), Menu (`mat-menu`), Pagination outside the data grid (`mat-paginator`),
 Snackbar / toast (`MatSnackBar`), Card (a `<section>` with the card styles in design-patterns.md),
 Accordion (`mat-accordion`), Drawer (`mat-sidenav`), Skeleton (CSS placeholder, no Material equivalent),
 progress bar (`mat-progress-bar`), Chip input.
 
 > Angular Material's own theme in `styles.scss` is the stock **indigo / pink** M2 palette, not uilib blue. Any
-> Material component you use directly (tabs, table, paginator…) must be restyled with token aliases, or it will
+> Material component you use directly (tabs, menu, paginator…) must be restyled with token aliases, or it will
 > show indigo. This is a known gap, not something to copy.
 
 ## Component manifest (end every prototype with this)
@@ -154,7 +159,7 @@ check that every prototype draws on the same components.
 {
   "components": [
     { "need": "status label", "component": "BadgeComponent", "selector": "app-badge", "source": "uilib", "docRef": "design-components-display.md#badge" },
-    { "need": "data table", "component": "MatTableModule", "selector": "mat-table", "source": "@angular/material", "docRef": "design.md#component-inventory-quick-reference" }
+    { "need": "data table", "component": "AgGridTableComponent", "selector": "appcore-ag-grid-table", "source": "uilib", "docRef": "design-components-display.md#aggridtable" }
   ],
   "gaps": ["Inline sparkline chart: not in uilib or Material; used a simple SVG with role=\"img\""]
 }
@@ -746,6 +751,60 @@ Panel for showing, hiding and reordering table columns, in groups, with search.
 | `title` | `string` | `'Manage Columns'` |  |
 | `searchable` | `boolean` | `true` | Search filters columns; drag is disabled while searching |
 
+### AgGridTable
+
+The data grid: a wrapper around AG Grid Community 32 with a toolbar, column chooser, CSV export, pager and loading, empty and error states.
+
+| Input | Type / values | Default | Notes |
+| --- | --- | --- | --- |
+| `rowData` | T[] | `[]` | Assign a new array to update; mutating the old one does nothing |
+| `columnDefs` | `AgGridTableColumn<T>[]` | `[]` | AG Grid `ColDef`; `children` makes header groups |
+| `defaultColDef` | `Partial<ColDef<T>>` |  | Applied to every column |
+| `gridOptions` | `GridOptions<T>` | `{}` | Any other AG Grid option; read once. Inputs win over it |
+| `height` | CSS length | `'500px'` | Height of the whole component, toolbar included |
+| `title` | `string` | `''` | Toolbar title |
+| `subtitle` | `string` | `''` | Next to the title |
+| `pagination` | `boolean` | `false` |  |
+| `paginationPageSize` | `number` | `20` |  |
+| `paginationPageSizeSelector` | `number[]` | `[10, 20, 50, 100]` | Choices in the rows-per-page select |
+| `rowSelection` | `'single'` \| `'multiple'` \| AG Grid object | single | Strings show no checkboxes; `{ mode: 'multiRow' }` shows them |
+| `compact` | `boolean` | `false` | 32px rows and header instead of 40px |
+| `striped` | `boolean` | `false` |  |
+| `bordered` | `boolean` | `true` | Vertical column lines |
+| `loading` | `boolean` | `false` | Spinner over the grid |
+| `loadingText` | `string` | `''` | Falls back to "Loading..." |
+| `error` | `string` | `''` | Non-empty shows the error state |
+| `showRetry` | `boolean` | `true` | Retry button in the error state |
+| `emptyText` | `string` | `''` | Shown when `rowData` is empty |
+| `emptyAction` | `{ label, handler }` \| `null` | `null` | Button in the empty state |
+| `showToolbar` | `boolean` | `true` |  |
+| `showColumnManager` | `boolean` | `true` | "Columns" button, opens `appcore-column-manager` |
+| `showExport` | `boolean` | `true` | "Export" menu (CSV) |
+| `showExcelExport` | `boolean` | `false` | Needs `ag-grid-enterprise` |
+| `showRefresh` | `boolean` | `true` | Only emits `(refresh)`; you reload the data |
+| `customToolbarActions` | `{ id, label, handler, icon?, primary?, disabled?, showLabel? }[]` | `[]` | Extra toolbar buttons; `label` is text only with `showLabel` |
+| `showStatusBar` | `boolean` | `true` | Row and selection counts |
+| `lastUpdated` | `string` | `''` | "Updated …" in the status bar |
+| `showPaginationControls` | `boolean` | `true` | Pager under the grid |
+| `theme` | `AgGridTableTheme` |  | Colour and type override; leave unset for uilib styling |
+
+```html
+<appcore-ag-grid-table
+  title="Customers"
+  height="560px"
+  [rowData]="customers"
+  [columnDefs]="columns"
+  [pagination]="true"
+  [paginationPageSize]="20"
+  [loading]="loading"
+  [error]="loadError"
+  emptyText="No customers match your filters"
+  (rowClicked)="open($event.data)"
+  (refresh)="reload()"
+  (retry)="reload()">
+</appcore-ag-grid-table>
+```
+
 ### Alert
 
 Inline message inside content.
@@ -873,7 +932,7 @@ Material's default theme here is indigo: override `--mdc-*` / `--mat-*` tokens o
 | Page sub-navigation | `mat-tab-group` + `mat-tab` | `text-transform: none`, 14px / 500, `$text-secondary`; selected `$primary-main` 600; 2px indicator; bottom 1px `$divider` |
 | Overflow menu | `mat-menu` + `mat-menu-item` | 14px items, 8px radius panel, card shadow, 20px icons, destructive item in `$error-main` |
 | Side panel / filters | `mat-sidenav` (end position) | 400–480px wide, header row with title (20px) + close, footer with Cancel / Apply |
-| Pagination | `mat-paginator` | Small, brand blue, placed bottom-end of tables |
+| Pagination | `mat-paginator` | Small, brand blue; not for data grids, `appcore-ag-grid-table` has its own pager |
 | Tooltip | `matTooltip` | Required on every icon-only button; short text, sentence case |
 | Toast | `MatSnackBar` | Bottom-start, auto-hide 5s, one at a time |
 | Accordion | `mat-accordion` + `mat-expansion-panel` | Flat, 1px `$divider` border, 8px radius |
