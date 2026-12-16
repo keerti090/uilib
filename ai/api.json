@@ -1,0 +1,3627 @@
+[
+  {
+    "class": "ActionbarComponent",
+    "selector": "appcore-actionbar",
+    "exported": true,
+    "file": "projects/uilib/src/lib/action-bar/actionbar.component.ts",
+    "inputs": [
+      {
+        "name": "type",
+        "type": "ActionBarType",
+        "resolved": "'icon' | 'text'",
+        "literals": [
+          "icon",
+          "text"
+        ],
+        "default": "'icon'"
+      },
+      {
+        "name": "size",
+        "type": "ActionBarSize",
+        "resolved": "'xs' | 's' | 'm' | 'l' | 'xl'",
+        "literals": [
+          "xs",
+          "s",
+          "m",
+          "l",
+          "xl"
+        ],
+        "default": "'xs'"
+      },
+      {
+        "name": "showSet2",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "showSet3",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "showKebabMenu",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "set1",
+        "type": "ActionBarButtonConfig[]",
+        "literals": [],
+        "default": "DEFAULT_ICON_SET1"
+      },
+      {
+        "name": "set2",
+        "type": "ActionBarButtonConfig[]",
+        "literals": [],
+        "default": "DEFAULT_ICON_SET2"
+      },
+      {
+        "name": "set3",
+        "type": "ActionBarButtonConfig[]",
+        "literals": [],
+        "default": "DEFAULT_ICON_SET3"
+      },
+      {
+        "name": "textSet1",
+        "type": "ActionBarTextButtonConfig[]",
+        "literals": [],
+        "default": "DEFAULT_TEXT_SET1"
+      },
+      {
+        "name": "textSet2",
+        "type": "ActionBarTextButtonConfig[]",
+        "literals": [],
+        "default": "DEFAULT_TEXT_SET2"
+      },
+      {
+        "name": "textSet3",
+        "type": "ActionBarTextButtonConfig[]",
+        "literals": [],
+        "default": "DEFAULT_TEXT_SET3"
+      }
+    ],
+    "outputs": [],
+    "slots": [],
+    "material": [],
+    "shapes": {
+      "ActionBarButtonConfig": "{ icon: string; iconSet?: 'material' | 'asset'; }",
+      "ActionBarTextButtonConfig": "{ label: string; leftIconName?: string; }"
+    },
+    "usesComponents": [
+      "IconComponent",
+      "ButtonComponent"
+    ]
+  },
+  {
+    "class": "AgGridTableComponent",
+    "selector": "appcore-ag-grid-table",
+    "exported": true,
+    "file": "projects/uilib/src/lib/ag-grid-table/ag-grid-table.component.ts",
+    "inputs": [
+      {
+        "name": "rowData",
+        "type": "T[]",
+        "literals": [],
+        "default": "[]"
+      },
+      {
+        "name": "columnDefs",
+        "type": "AgGridTableColumn<T>[]",
+        "literals": [],
+        "default": "[]"
+      },
+      {
+        "name": "defaultColDef",
+        "type": "Partial<ColDef<T>>",
+        "literals": []
+      },
+      {
+        "name": "gridOptions",
+        "type": "GridOptions<T>",
+        "literals": [],
+        "default": "{}"
+      },
+      {
+        "name": "pagination",
+        "type": "boolean",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "paginationPageSize",
+        "type": "number",
+        "literals": [],
+        "default": "20"
+      },
+      {
+        "name": "paginationPageSizeSelector",
+        "type": "number[]",
+        "literals": [],
+        "default": "[10, 20, 50, 100]"
+      },
+      {
+        "name": "rowSelection",
+        "type": "'single' | 'multiple' | RowSelectionOptions<T>",
+        "literals": [
+          "single",
+          "multiple"
+        ]
+      },
+      {
+        "name": "rowMultiSelectWithClick",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressRowClickSelection",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressCellFocus",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "compact",
+        "type": "boolean",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "bordered",
+        "type": "boolean",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "striped",
+        "type": "boolean",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "animateRows",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "enableCellTextSelection",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "ensureDomOrder",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressColumnVirtualisation",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressRowVirtualisation",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "rowHeight",
+        "type": "number",
+        "literals": []
+      },
+      {
+        "name": "headerHeight",
+        "type": "number",
+        "literals": []
+      },
+      {
+        "name": "rowBuffer",
+        "type": "number",
+        "literals": []
+      },
+      {
+        "name": "maxBlocksInCache",
+        "type": "number",
+        "literals": []
+      },
+      {
+        "name": "cacheBlockSize",
+        "type": "number",
+        "literals": []
+      },
+      {
+        "name": "infiniteInitialRowCount",
+        "type": "number",
+        "literals": []
+      },
+      {
+        "name": "maxConcurrentDatasourceRequests",
+        "type": "number",
+        "literals": []
+      },
+      {
+        "name": "cacheOverflowSize",
+        "type": "number",
+        "literals": []
+      },
+      {
+        "name": "rowModelType",
+        "type": "'clientSide' | 'infinite' | 'viewport' | 'serverSide'",
+        "literals": [
+          "clientSide",
+          "infinite",
+          "viewport",
+          "serverSide"
+        ]
+      },
+      {
+        "name": "datasource",
+        "type": "any",
+        "literals": []
+      },
+      {
+        "name": "getRowId",
+        "type": "GetRowIdFunc<T>",
+        "literals": []
+      },
+      {
+        "name": "getRowHeight",
+        "type": "((params: RowHeightParams<T>) => number | null)",
+        "literals": []
+      },
+      {
+        "name": "isRowSelectable",
+        "type": "IsRowSelectable<T>",
+        "literals": []
+      },
+      {
+        "name": "isRowMaster",
+        "type": "IsRowMaster<T>",
+        "literals": []
+      },
+      {
+        "name": "masterDetail",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "detailCellRenderer",
+        "type": "any",
+        "literals": []
+      },
+      {
+        "name": "detailRowHeight",
+        "type": "number",
+        "literals": []
+      },
+      {
+        "name": "detailRowAutoHeight",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "keepDetailRows",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "keepDetailRowsCount",
+        "type": "number",
+        "literals": []
+      },
+      {
+        "name": "treeData",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "getDataPath",
+        "type": "GetDataPath<T>",
+        "literals": []
+      },
+      {
+        "name": "groupDefaultExpanded",
+        "type": "number",
+        "literals": []
+      },
+      {
+        "name": "groupDisplayType",
+        "type": "'singleColumn' | 'multipleColumns' | 'groupRows' | 'custom'",
+        "literals": [
+          "singleColumn",
+          "multipleColumns",
+          "groupRows",
+          "custom"
+        ]
+      },
+      {
+        "name": "groupIncludeFooter",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "groupIncludeTotalFooter",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "groupSelectsChildren",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "groupSelectsFiltered",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "showOpenedGroup",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "groupRemoveSingleChildren",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "groupRemoveLowestSingleChildren",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "groupHideOpenParents",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "autoGroupColumnDef",
+        "type": "ColDef<T>",
+        "literals": []
+      },
+      {
+        "name": "rowGroupPanelShow",
+        "type": "'always' | 'onlyWhenGrouping' | 'never'",
+        "literals": [
+          "always",
+          "onlyWhenGrouping",
+          "never"
+        ]
+      },
+      {
+        "name": "pivotPanelShow",
+        "type": "'always' | 'onlyWhenPivoting' | 'never'",
+        "literals": [
+          "always",
+          "onlyWhenPivoting",
+          "never"
+        ]
+      },
+      {
+        "name": "pivotMode",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "pivotColumnGroupTotals",
+        "type": "'before' | 'after'",
+        "literals": [
+          "before",
+          "after"
+        ]
+      },
+      {
+        "name": "pivotRowTotals",
+        "type": "'before' | 'after'",
+        "literals": [
+          "before",
+          "after"
+        ]
+      },
+      {
+        "name": "pivotSuppressAutoColumn",
+        "type": "boolean",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "suppressAggFuncInHeader",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "aggFuncs",
+        "literals": []
+      },
+      {
+        "name": "functionsReadOnly",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "enableRangeSelection",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "enableRangeHandle",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "enableFillHandle",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressClearOnFillReduction",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressCopyRowsToClipboard",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressLastEmptyLineOnPaste",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "clipboardDelimiter",
+        "type": "string",
+        "literals": []
+      },
+      {
+        "name": "suppressClipboardApi",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressFocusAfterRefresh",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressScrollOnNewData",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressPropertyNamesCheck",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressTouch",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressAsyncEvents",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressBrowserResizeObserver",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressMiddleClickScrolls",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressPreventDefaultOnMouseWheel",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressMenuHide",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressColumnMoveAnimation",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressRowHoverHighlight",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressRowTransform",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressDragLeaveHidesColumns",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressFieldDotNotation",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressChangeDetection",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressCsvExport",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "suppressExcelExport",
+        "type": "boolean",
+        "literals": []
+      },
+      {
+        "name": "excelStyles",
+        "type": "any[]",
+        "literals": []
+      },
+      {
+        "name": "defaultCsvExportParams",
+        "type": "any",
+        "literals": []
+      },
+      {
+        "name": "defaultExcelExportParams",
+        "type": "any",
+        "literals": []
+      },
+      {
+        "name": "localeText",
+        "literals": []
+      },
+      {
+        "name": "rowClass",
+        "type": "string | string[]",
+        "literals": []
+      },
+      {
+        "name": "rowClassRules",
+        "type": "RowClassRules<T>",
+        "literals": []
+      },
+      {
+        "name": "rowStyle",
+        "literals": []
+      },
+      {
+        "name": "getRowStyle",
+        "type": "((params: RowClassParams<T>) => RowStyle)",
+        "literals": []
+      },
+      {
+        "name": "getRowClass",
+        "type": "((params: RowClassParams<T>) => string | string[])",
+        "literals": []
+      },
+      {
+        "name": "showToolbar",
+        "type": "boolean",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "showColumnManager",
+        "type": "boolean",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "showExport",
+        "type": "boolean",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "showExcelExport",
+        "type": "boolean",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showRefresh",
+        "type": "boolean",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "customToolbarActions",
+        "type": "Array<",
+        "literals": []
+      },
+      {
+        "name": "showStatusBar",
+        "type": "boolean",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "lastUpdated",
+        "type": "string",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "showPaginationControls",
+        "type": "boolean",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "loadingText",
+        "type": "string",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "showRetry",
+        "type": "boolean",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "emptyText",
+        "type": "string",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "emptyAction",
+        "literals": []
+      },
+      {
+        "name": "theme",
+        "type": "AgGridTableTheme",
+        "literals": []
+      },
+      {
+        "name": "height",
+        "type": "string",
+        "literals": [],
+        "default": "'500px'"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "gridReady",
+        "emits": "GridReadyEvent<T>"
+      },
+      {
+        "name": "gridPreDestroyed",
+        "emits": "void"
+      },
+      {
+        "name": "gridSizeChanged",
+        "emits": "GridSizeChangedEvent"
+      },
+      {
+        "name": "viewportChanged",
+        "emits": "ViewportChangedEvent"
+      },
+      {
+        "name": "bodyScroll",
+        "emits": "BodyScrollEvent"
+      },
+      {
+        "name": "componentStateChanged",
+        "emits": "ComponentStateChangedEvent"
+      },
+      {
+        "name": "firstDataRendered",
+        "emits": "FirstDataRenderedEvent"
+      },
+      {
+        "name": "modelUpdated",
+        "emits": "ModelUpdatedEvent"
+      },
+      {
+        "name": "virtualRowRemoved",
+        "emits": "VirtualRowRemovedEvent"
+      },
+      {
+        "name": "rowClicked",
+        "emits": "RowClickedEvent<T>"
+      },
+      {
+        "name": "rowDoubleClicked",
+        "emits": "RowDoubleClickedEvent<T>"
+      },
+      {
+        "name": "cellClicked",
+        "emits": "CellClickedEvent<T>"
+      },
+      {
+        "name": "cellDoubleClicked",
+        "emits": "CellDoubleClickedEvent<T>"
+      },
+      {
+        "name": "cellMouseDown",
+        "emits": "CellMouseDownEvent<T>"
+      },
+      {
+        "name": "cellMouseOver",
+        "emits": "CellMouseOverEvent<T>"
+      },
+      {
+        "name": "cellMouseOut",
+        "emits": "CellMouseOutEvent<T>"
+      },
+      {
+        "name": "cellContextMenu",
+        "emits": "CellContextMenuEvent<T>"
+      },
+      {
+        "name": "cellKeyDown",
+        "emits": "CellKeyDownEvent<T> | FullWidthCellKeyDownEvent<T>"
+      },
+      {
+        "name": "cellFocused",
+        "emits": "CellFocusedEvent<T>"
+      },
+      {
+        "name": "cellEditingStarted",
+        "emits": "CellEditingStartedEvent<T>"
+      },
+      {
+        "name": "cellEditingStopped",
+        "emits": "CellEditingStoppedEvent<T>"
+      },
+      {
+        "name": "cellValueChanged",
+        "emits": "CellValueChangedEvent<T>"
+      },
+      {
+        "name": "rowSelected",
+        "emits": "RowSelectedEvent<T>"
+      },
+      {
+        "name": "selectionChanged",
+        "emits": "SelectionChangedEvent<T>"
+      },
+      {
+        "name": "columnResized",
+        "emits": "ColumnResizedEvent"
+      },
+      {
+        "name": "columnMoved",
+        "emits": "ColumnMovedEvent"
+      },
+      {
+        "name": "columnVisible",
+        "emits": "ColumnVisibleEvent"
+      },
+      {
+        "name": "columnPinned",
+        "emits": "ColumnPinnedEvent"
+      },
+      {
+        "name": "columnGroupOpened",
+        "emits": "ColumnGroupOpenedEvent"
+      },
+      {
+        "name": "columnRowGroupChanged",
+        "emits": "ColumnRowGroupChangedEvent"
+      },
+      {
+        "name": "columnPivotChanged",
+        "emits": "ColumnPivotChangedEvent"
+      },
+      {
+        "name": "columnValueChanged",
+        "emits": "ColumnValueChangedEvent"
+      },
+      {
+        "name": "columnEverythingChanged",
+        "emits": "ColumnEverythingChangedEvent"
+      },
+      {
+        "name": "newColumnsLoaded",
+        "emits": "NewColumnsLoadedEvent"
+      },
+      {
+        "name": "displayedColumnsChanged",
+        "emits": "DisplayedColumnsChangedEvent"
+      },
+      {
+        "name": "sortChanged",
+        "emits": "SortChangedEvent"
+      },
+      {
+        "name": "filterChanged",
+        "emits": "FilterChangedEvent"
+      },
+      {
+        "name": "filterModified",
+        "emits": "FilterModifiedEvent"
+      },
+      {
+        "name": "rowGroupOpened",
+        "emits": "RowGroupOpenedEvent"
+      },
+      {
+        "name": "pivotModeChanged",
+        "emits": "boolean"
+      },
+      {
+        "name": "paginationChanged",
+        "emits": "PaginationChangedEvent"
+      },
+      {
+        "name": "dragStarted",
+        "emits": "DragStartedEvent"
+      },
+      {
+        "name": "dragStopped",
+        "emits": "DragStoppedEvent"
+      },
+      {
+        "name": "rowDragEnter",
+        "emits": "RowDragEnterEvent"
+      },
+      {
+        "name": "rowDragLeave",
+        "emits": "RowDragLeaveEvent"
+      },
+      {
+        "name": "rowDragMove",
+        "emits": "RowDragEvent"
+      },
+      {
+        "name": "rowDragEnd",
+        "emits": "RowDragEndEvent"
+      },
+      {
+        "name": "tooltipShow",
+        "emits": "TooltipShowEvent"
+      },
+      {
+        "name": "tooltipHide",
+        "emits": "TooltipHideEvent"
+      },
+      {
+        "name": "contextMenu",
+        "emits": "CellContextMenuEvent"
+      },
+      {
+        "name": "refresh",
+        "emits": "void"
+      },
+      {
+        "name": "retry",
+        "emits": "void"
+      },
+      {
+        "name": "exportCsvEvent",
+        "emits": "void"
+      },
+      {
+        "name": "exportExcelEvent",
+        "emits": "void"
+      },
+      {
+        "name": "columnManagerChange",
+        "emits": "AgGridTableColumn<T>[]"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {
+      "AgGridTableRowData": "{ [key: string]: any; }",
+      "AgGridTableTheme": "{ name: string; colors: { background: string; foreground: string; headerBackground: string; headerForeground: string; rowHoverBackground: string; rowSelectedBackground: string; rowSelectedForeground: string; borderColor: string; gridLinesColor: string; primaryColor: string; secondaryColor: string; successColor: string; warningColor: string; errorColor: string; }; spacing: { cellPadding: string; headerHeight: string; rowHeight: string; }; typography: { fontFamily: string; fontSize: string; headerFontSize: string; headerFontWeight: string; }; borderRadius: string; }"
+    },
+    "usesComponents": [
+      "IconComponent",
+      "ColumnManagerComponent"
+    ]
+  },
+  {
+    "class": "AlertComponent",
+    "selector": "appcore-alert",
+    "exported": true,
+    "file": "projects/uilib/src/lib/alert/alert.component.ts",
+    "inputs": [
+      {
+        "name": "type",
+        "type": "AlertType",
+        "resolved": "'Information' | 'Success' | 'Warning' | 'Error'",
+        "literals": [
+          "Information",
+          "Success",
+          "Warning",
+          "Error"
+        ],
+        "default": "'Information'"
+      },
+      {
+        "name": "title",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "description",
+        "literals": [],
+        "default": "'Alert description text goes here.'"
+      },
+      {
+        "name": "showIcon",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "dismissible",
+        "literals": [],
+        "default": "false"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "dismiss",
+        "emits": "void"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": [
+      "IconComponent"
+    ]
+  },
+  {
+    "class": "AvatarGroupComponent",
+    "selector": "appcore-avatar-group",
+    "exported": false,
+    "file": "projects/uilib/src/lib/avatar/avatar-group.component.ts",
+    "inputs": [
+      {
+        "name": "items",
+        "type": "AvatarGroupItem[]",
+        "literals": [],
+        "default": "[]"
+      },
+      {
+        "name": "variant",
+        "type": "AvatarGroupVariant",
+        "resolved": "'stack' | 'block'",
+        "literals": [
+          "stack",
+          "block"
+        ],
+        "default": "'stack'"
+      },
+      {
+        "name": "size",
+        "type": "AvatarSize",
+        "literals": [],
+        "default": "'M'"
+      },
+      {
+        "name": "max",
+        "literals": [],
+        "default": "5"
+      }
+    ],
+    "outputs": [],
+    "slots": [],
+    "material": [],
+    "shapes": {
+      "AvatarGroupItem": "{ type?: AvatarType; src?: string; alt?: string; name?: string; initials?: string; icon?: string; color?: AvatarColor; }"
+    },
+    "usesComponents": [
+      "AvatarComponent"
+    ]
+  },
+  {
+    "class": "AvatarComponent",
+    "selector": "AppCore-avatar",
+    "exported": false,
+    "file": "projects/uilib/src/lib/avatar/avatar.component.ts",
+    "inputs": [
+      {
+        "name": "type",
+        "type": "AvatarType",
+        "resolved": "'image' | 'initials' | 'icon' | 'placeholder'",
+        "literals": [
+          "image",
+          "initials",
+          "icon",
+          "placeholder"
+        ],
+        "default": "'placeholder'"
+      },
+      {
+        "name": "size",
+        "type": "AvatarSize",
+        "resolved": "'XS' | 'S' | 'M' | 'L' | 'XL'",
+        "literals": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL"
+        ],
+        "default": "'M'"
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "literals": []
+      },
+      {
+        "name": "alt",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "name",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "initials",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "icon",
+        "literals": [],
+        "default": "'person'"
+      },
+      {
+        "name": "color",
+        "type": "AvatarColor",
+        "resolved": "| 'blue' | 'green' | 'orange' | 'pink' | 'purple' | 'turquoise' | 'yellow' | 'default'",
+        "literals": [
+          "blue",
+          "green",
+          "orange",
+          "pink",
+          "purple",
+          "turquoise",
+          "yellow",
+          "default"
+        ],
+        "default": "'blue'"
+      },
+      {
+        "name": "status",
+        "type": "AvatarStatus",
+        "resolved": "'none' | 'online' | 'offline' | 'away' | 'busy'",
+        "literals": [
+          "none",
+          "online",
+          "offline",
+          "away",
+          "busy"
+        ],
+        "default": "'none'"
+      }
+    ],
+    "outputs": [],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": [
+      "IconComponent"
+    ]
+  },
+  {
+    "class": "BadgeIndicatorComponent",
+    "selector": "app-badge-indicator",
+    "exported": true,
+    "file": "projects/uilib/src/lib/badge-indicator/badge-indicator.component.ts",
+    "inputs": [
+      {
+        "name": "type",
+        "type": "BadgeIndicatorType",
+        "resolved": "'Default' | 'Error' | 'Success' | 'Warning' | 'Inactive'",
+        "literals": [
+          "Default",
+          "Error",
+          "Success",
+          "Warning",
+          "Inactive"
+        ],
+        "default": "'Default'"
+      },
+      {
+        "name": "indicatorStyle",
+        "type": "BadgeIndicatorStyle",
+        "resolved": "| 'Dot - Inline' | 'Dot - Overlapping' | 'With Text' | 'With Text - Overlapping'",
+        "literals": [
+          "Dot - Inline",
+          "Dot - Overlapping",
+          "With Text",
+          "With Text - Overlapping"
+        ],
+        "default": "'Dot - Inline'"
+      },
+      {
+        "name": "label",
+        "literals": [],
+        "default": "'Label'"
+      },
+      {
+        "name": "count",
+        "literals": [],
+        "default": "'+99'"
+      }
+    ],
+    "outputs": [],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": []
+  },
+  {
+    "class": "BadgeComponent",
+    "selector": "app-badge",
+    "exported": true,
+    "file": "projects/uilib/src/lib/badge/badge.component.ts",
+    "inputs": [
+      {
+        "name": "label",
+        "literals": [],
+        "default": "'Label'"
+      },
+      {
+        "name": "type",
+        "type": "BadgeType",
+        "resolved": "'Default' | 'Error' | 'Success' | 'Warning' | 'Information'",
+        "literals": [
+          "Default",
+          "Error",
+          "Success",
+          "Warning",
+          "Information"
+        ],
+        "default": "'Default'"
+      },
+      {
+        "name": "badgeStyle",
+        "type": "BadgeStyle",
+        "resolved": "'Outlined' | 'Toned' | 'Highlighted'",
+        "literals": [
+          "Outlined",
+          "Toned",
+          "Highlighted"
+        ],
+        "default": "'Outlined'"
+      },
+      {
+        "name": "size",
+        "type": "BadgeSize",
+        "resolved": "'S' | 'M' | 'L'",
+        "literals": [
+          "S",
+          "M",
+          "L"
+        ],
+        "default": "'S'"
+      },
+      {
+        "name": "showPrefixIcon",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showSuffixIcon",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "prefixIcon",
+        "literals": [],
+        "default": "'add'"
+      },
+      {
+        "name": "prefixIconSet",
+        "type": "'material' | 'asset'",
+        "literals": [
+          "material",
+          "asset"
+        ],
+        "default": "'material'"
+      },
+      {
+        "name": "prefixIconSrc",
+        "type": "string",
+        "literals": []
+      },
+      {
+        "name": "suffixIcon",
+        "literals": [],
+        "default": "'add'"
+      },
+      {
+        "name": "suffixIconSet",
+        "type": "'material' | 'asset'",
+        "literals": [
+          "material",
+          "asset"
+        ],
+        "default": "'material'"
+      },
+      {
+        "name": "suffixIconSrc",
+        "type": "string",
+        "literals": []
+      }
+    ],
+    "outputs": [],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": [
+      "IconComponent"
+    ]
+  },
+  {
+    "class": "BannerComponent",
+    "selector": "appcore-banner",
+    "exported": true,
+    "file": "projects/uilib/src/lib/banner/banner.component.ts",
+    "inputs": [
+      {
+        "name": "type",
+        "type": "BannerType",
+        "resolved": "'Information' | 'Success' | 'Warning' | 'Error'",
+        "literals": [
+          "Information",
+          "Success",
+          "Warning",
+          "Error"
+        ],
+        "default": "'Information'"
+      },
+      {
+        "name": "title",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "description",
+        "literals": [],
+        "default": "'Banner message goes here.'"
+      },
+      {
+        "name": "showIcon",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "dismissible",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "actionLabel",
+        "literals": [],
+        "default": "''"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "dismiss",
+        "emits": "void"
+      },
+      {
+        "name": "action",
+        "emits": "void"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": [
+      "IconComponent"
+    ]
+  },
+  {
+    "class": "BreadcrumbComponent",
+    "selector": "app-breadcrumb",
+    "exported": true,
+    "file": "projects/uilib/src/lib/breadcrumb/breadcrumb.component.ts",
+    "inputs": [
+      {
+        "name": "items",
+        "type": "BreadcrumbItem[]",
+        "literals": [],
+        "default": "(see source)"
+      },
+      {
+        "name": "size",
+        "type": "BreadcrumbSize",
+        "resolved": "'S' | 'M' | 'L'",
+        "literals": [
+          "S",
+          "M",
+          "L"
+        ],
+        "default": "'M'"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "itemClick",
+        "emits": "{ item: BreadcrumbItem; index: number }"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {
+      "BreadcrumbItem": "{ label: string; href?: string; }"
+    },
+    "usesComponents": [
+      "IconComponent"
+    ]
+  },
+  {
+    "class": "ButtonComponent",
+    "selector": "appcore-button",
+    "exported": true,
+    "file": "projects/uilib/src/lib/buttons/button.component.ts",
+    "inputs": [
+      {
+        "name": "buttonText",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "label",
+        "literals": [],
+        "default": "'Button'"
+      },
+      {
+        "name": "size",
+        "type": "'small' | 'medium' | 'large'",
+        "literals": [
+          "small",
+          "medium",
+          "large"
+        ],
+        "default": "'large'"
+      },
+      {
+        "name": "state",
+        "type": "'default' | 'hover' | 'pressed' | 'disabled' | 'error' | 'success' | 'loading'",
+        "literals": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled",
+          "error",
+          "success",
+          "loading"
+        ],
+        "default": "'default'"
+      },
+      {
+        "name": "type",
+        "type": "'primary' | 'secondary' | 'tertiary' | 'toned' | 'link'",
+        "literals": [
+          "primary",
+          "secondary",
+          "tertiary",
+          "toned",
+          "link"
+        ],
+        "default": "'primary'"
+      },
+      {
+        "name": "nativeType",
+        "type": "'button' | 'submit' | 'reset'",
+        "literals": [
+          "button",
+          "submit",
+          "reset"
+        ],
+        "default": "'button'"
+      },
+      {
+        "name": "showLeftIcon",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showRightIcon",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "leftIconName",
+        "literals": [],
+        "default": "'add'"
+      },
+      {
+        "name": "rightIconName",
+        "literals": [],
+        "default": "'add'"
+      },
+      {
+        "name": "leftIconSet",
+        "type": "'material' | 'asset'",
+        "literals": [
+          "material",
+          "asset"
+        ],
+        "default": "'material'"
+      },
+      {
+        "name": "rightIconSet",
+        "type": "'material' | 'asset'",
+        "literals": [
+          "material",
+          "asset"
+        ],
+        "default": "'material'"
+      },
+      {
+        "name": "leftIconSrc",
+        "type": "string",
+        "literals": []
+      },
+      {
+        "name": "rightIconSrc",
+        "type": "string",
+        "literals": []
+      }
+    ],
+    "outputs": [
+      {
+        "name": "buttonClick",
+        "emits": "void"
+      }
+    ],
+    "slots": [
+      "[leftIconSwap]",
+      "[rightIconSwap]"
+    ],
+    "material": [
+      "MatButtonModule",
+      "MatIconModule"
+    ],
+    "shapes": {},
+    "usesComponents": [
+      "IconComponent"
+    ]
+  },
+  {
+    "class": "CheckboxGroupComponent",
+    "selector": "appcore-checkbox-group",
+    "exported": true,
+    "file": "projects/uilib/src/lib/checkbox/checkbox-group.component.ts",
+    "inputs": [
+      {
+        "name": "items",
+        "type": "CheckboxItem[]",
+        "literals": [],
+        "default": "[]"
+      },
+      {
+        "name": "groupLabel",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "groupDescription",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "showSelectAll",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "selectAllLabel",
+        "literals": [],
+        "default": "'Select All'"
+      },
+      {
+        "name": "orientation",
+        "type": "'vertical' | 'horizontal'",
+        "literals": [
+          "vertical",
+          "horizontal"
+        ],
+        "default": "'vertical'"
+      },
+      {
+        "name": "size",
+        "type": "CheckboxSize",
+        "literals": [],
+        "default": "'md'"
+      },
+      {
+        "name": "disabled",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "error",
+        "literals": [],
+        "default": "''"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "selectionChange",
+        "emits": "CheckboxItem[]"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {
+      "CheckboxItem": "{ id: string; label: string; checked: boolean; description?: string; disabled?: boolean; }"
+    },
+    "usesComponents": [
+      "CheckboxComponent"
+    ]
+  },
+  {
+    "class": "CheckboxComponent",
+    "selector": "appcore-checkbox",
+    "exported": true,
+    "file": "projects/uilib/src/lib/checkbox/checkbox.component.ts",
+    "inputs": [
+      {
+        "name": "label",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "description",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "ariaLabel",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "checked",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "indeterminate",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "disabled",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "error",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "size",
+        "type": "CheckboxSize",
+        "resolved": "'sm' | 'md' | 'lg'",
+        "literals": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "'md'"
+      },
+      {
+        "name": "inputId",
+        "literals": [],
+        "default": "''"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "checkedChange",
+        "emits": "boolean"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": []
+  },
+  {
+    "class": "ColumnManagerComponent",
+    "selector": "appcore-column-manager",
+    "exported": true,
+    "file": "projects/uilib/src/lib/column-manager/column-manager.component.ts",
+    "inputs": [
+      {
+        "name": "groups",
+        "type": "ColumnManagerGroup[]",
+        "literals": [],
+        "default": "DEFAULT_GROUPS"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "literals": [],
+        "default": "'Manage Columns'"
+      },
+      {
+        "name": "searchable",
+        "type": "boolean",
+        "literals": [],
+        "default": "true"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "groupsChange",
+        "emits": "ColumnManagerGroup[]"
+      },
+      {
+        "name": "apply",
+        "emits": "ColumnManagerGroup[]"
+      },
+      {
+        "name": "cancel",
+        "emits": "void"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {
+      "ColumnManagerColumn": "{ id: string; label: string; visible: boolean; locked?: boolean; }",
+      "ColumnManagerGroup": "{ id: string; label: string; columns: ColumnManagerColumn[]; collapsed?: boolean; locked?: boolean; }"
+    },
+    "usesComponents": [
+      "IconComponent"
+    ]
+  },
+  {
+    "class": "ComboboxComponent",
+    "selector": "appcore-combobox",
+    "exported": true,
+    "file": "projects/uilib/src/lib/combobox/combobox.component.ts",
+    "inputs": [
+      {
+        "name": "options",
+        "type": "ComboboxOption[]",
+        "literals": [],
+        "default": "[]"
+      },
+      {
+        "name": "value",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "placeholder",
+        "literals": [],
+        "default": "'Select an option'"
+      },
+      {
+        "name": "label",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "helperText",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "errorMessage",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "size",
+        "type": "ComboboxSize",
+        "resolved": "'sm' | 'md' | 'lg'",
+        "literals": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "'md'"
+      },
+      {
+        "name": "disabled",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "error",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "searchable",
+        "literals": [],
+        "default": "false"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "valueChange",
+        "emits": "string"
+      },
+      {
+        "name": "selectionChange",
+        "emits": "ComboboxOption | null"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {
+      "ComboboxOption": "{ value: string; label: string; disabled?: boolean; }"
+    },
+    "usesComponents": [
+      "IconComponent"
+    ]
+  },
+  {
+    "class": "DatePickerComponent",
+    "selector": "appcore-datepicker",
+    "exported": true,
+    "file": "projects/uilib/src/lib/date-picker/datepicker.component.ts",
+    "inputs": [
+      {
+        "name": "value",
+        "type": "Date | null",
+        "literals": [],
+        "default": "null"
+      },
+      {
+        "name": "label",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "placeholder",
+        "literals": [],
+        "default": "'Select a date'"
+      },
+      {
+        "name": "helperText",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "errorMessage",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "size",
+        "type": "DatePickerSize",
+        "resolved": "'sm' | 'md' | 'lg'",
+        "literals": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "'md'"
+      },
+      {
+        "name": "disabled",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "error",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "minDate",
+        "type": "Date | null",
+        "literals": [],
+        "default": "null"
+      },
+      {
+        "name": "maxDate",
+        "type": "Date | null",
+        "literals": [],
+        "default": "null"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "valueChange",
+        "emits": "Date | null"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": [
+      "IconComponent"
+    ]
+  },
+  {
+    "class": "DateRangePickerComponent",
+    "selector": "appcore-daterangepicker",
+    "exported": true,
+    "file": "projects/uilib/src/lib/date-picker/daterangepicker.component.ts",
+    "inputs": [
+      {
+        "name": "value",
+        "type": "DateRange | null",
+        "literals": [],
+        "default": "null"
+      },
+      {
+        "name": "label",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "placeholder",
+        "literals": [],
+        "default": "'Select date range'"
+      },
+      {
+        "name": "helperText",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "errorMessage",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "size",
+        "type": "DateRangePickerSize",
+        "resolved": "'sm' | 'md' | 'lg'",
+        "literals": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "'md'"
+      },
+      {
+        "name": "disabled",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "error",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "minDate",
+        "type": "Date | null",
+        "literals": [],
+        "default": "null"
+      },
+      {
+        "name": "maxDate",
+        "type": "Date | null",
+        "literals": [],
+        "default": "null"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "valueChange",
+        "emits": "DateRange | null"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {
+      "DateRange": "{ start: Date | null; end: Date | null; }"
+    },
+    "usesComponents": [
+      "IconComponent"
+    ]
+  },
+  {
+    "class": "MonthPickerComponent",
+    "selector": "appcore-monthpicker",
+    "exported": true,
+    "file": "projects/uilib/src/lib/date-picker/monthpicker.component.ts",
+    "inputs": [
+      {
+        "name": "value",
+        "type": "MonthValue | null",
+        "literals": [],
+        "default": "null"
+      },
+      {
+        "name": "label",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "placeholder",
+        "literals": [],
+        "default": "'Select a month'"
+      },
+      {
+        "name": "helperText",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "errorMessage",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "size",
+        "type": "MonthPickerSize",
+        "resolved": "'sm' | 'md' | 'lg'",
+        "literals": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "'md'"
+      },
+      {
+        "name": "disabled",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "error",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "minValue",
+        "type": "MonthValue | null",
+        "literals": [],
+        "default": "null"
+      },
+      {
+        "name": "maxValue",
+        "type": "MonthValue | null",
+        "literals": [],
+        "default": "null"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "valueChange",
+        "emits": "MonthValue | null"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {
+      "MonthValue": "{ year: number; month: number; }"
+    },
+    "usesComponents": [
+      "IconComponent"
+    ]
+  },
+  {
+    "class": "DescriptionItemComponent",
+    "selector": "appcore-description-item",
+    "exported": true,
+    "file": "projects/uilib/src/lib/description-list/description-item.component.ts",
+    "inputs": [
+      {
+        "name": "label",
+        "literals": [],
+        "default": "'Label:'"
+      },
+      {
+        "name": "value",
+        "literals": [],
+        "default": "'Text'"
+      },
+      {
+        "name": "size",
+        "type": "DescriptionItemSize",
+        "resolved": "'S' | 'M' | 'L'",
+        "literals": [
+          "S",
+          "M",
+          "L"
+        ],
+        "default": "'M'"
+      },
+      {
+        "name": "type",
+        "type": "DescriptionItemType",
+        "resolved": "'Horizontal' | 'Vertical' | '2Column' | 'Display'",
+        "literals": [
+          "Horizontal",
+          "Vertical",
+          "2Column",
+          "Display"
+        ],
+        "default": "'Horizontal'"
+      },
+      {
+        "name": "showLabelIcon",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "labelIcon",
+        "literals": [],
+        "default": "'info'"
+      },
+      {
+        "name": "showContentIcon1",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "contentIcon1",
+        "literals": [],
+        "default": "'open_in_new'"
+      },
+      {
+        "name": "showContentIcon2",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "contentIcon2",
+        "literals": [],
+        "default": "'content_copy'"
+      },
+      {
+        "name": "showBadge",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "badgeLabel",
+        "literals": [],
+        "default": "'Badge'"
+      },
+      {
+        "name": "showPrefixAvatar",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "prefixAvatarLabel",
+        "literals": [],
+        "default": "'KS'"
+      },
+      {
+        "name": "showContentAvatar",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "contentAvatarLabel",
+        "literals": [],
+        "default": "'KS'"
+      },
+      {
+        "name": "showSuffixAvatar",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "suffixAvatarLabel",
+        "literals": [],
+        "default": "'KS'"
+      }
+    ],
+    "outputs": [],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": [
+      "IconComponent",
+      "BadgeComponent"
+    ]
+  },
+  {
+    "class": "DescriptionListComponent",
+    "selector": "appcore-description-list",
+    "exported": true,
+    "file": "projects/uilib/src/lib/description-list/description-list.component.ts",
+    "inputs": [
+      {
+        "name": "items",
+        "type": "DescriptionListItem[]",
+        "literals": [],
+        "default": "[]"
+      },
+      {
+        "name": "layout",
+        "type": "DescriptionListLayout",
+        "resolved": "'horizontal' | 'vertical'",
+        "literals": [
+          "horizontal",
+          "vertical"
+        ],
+        "default": "'vertical'"
+      },
+      {
+        "name": "itemType",
+        "type": "DescriptionItemType",
+        "literals": [],
+        "default": "'Horizontal'"
+      },
+      {
+        "name": "size",
+        "type": "DescriptionItemSize",
+        "literals": [],
+        "default": "'M'"
+      },
+      {
+        "name": "title",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "divider",
+        "literals": [],
+        "default": "false"
+      }
+    ],
+    "outputs": [],
+    "slots": [],
+    "material": [],
+    "shapes": {
+      "DescriptionListItem": "{ label: string; value: string; size?: DescriptionItemSize; type?: DescriptionItemType; showLabelIcon?: boolean; labelIcon?: string; showContentIcon1?: boolean; contentIcon1?: string; showContentIcon2?: boolean; contentIcon2?: string; showBadge?: boolean; badgeLabel?: string; showPrefixAvatar?: boolean; prefixAvatarLabel?: string; showContentAvatar?: boolean; contentAvatarLabel?: string; showSuffixAvatar?: boolean; suffixAvatarLabel?: string; }"
+    },
+    "usesComponents": [
+      "DescriptionItemComponent"
+    ]
+  },
+  {
+    "class": "DialogueBoxComponent",
+    "selector": "appcore-dialogue-box",
+    "exported": true,
+    "file": "projects/uilib/src/lib/dialogue-box/dialogue-box.component.ts",
+    "inputs": [
+      {
+        "name": "visible",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "state",
+        "type": "DialogueBoxState",
+        "resolved": "'Default' | 'Success' | 'Warning' | 'Error'",
+        "literals": [
+          "Default",
+          "Success",
+          "Warning",
+          "Error"
+        ],
+        "default": "'Default'"
+      },
+      {
+        "name": "size",
+        "type": "DialogueBoxSize",
+        "resolved": "'S' | 'M' | 'L' | 'XL'",
+        "literals": [
+          "S",
+          "M",
+          "L",
+          "XL"
+        ],
+        "default": "'M'"
+      },
+      {
+        "name": "label",
+        "literals": [],
+        "default": "'Label'"
+      },
+      {
+        "name": "description",
+        "literals": [],
+        "default": "'Description'"
+      },
+      {
+        "name": "cancelLabel",
+        "literals": [],
+        "default": "'Cancel'"
+      },
+      {
+        "name": "confirmLabel",
+        "literals": [],
+        "default": "'Button'"
+      },
+      {
+        "name": "closeOnOverlayClick",
+        "literals": [],
+        "default": "false"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "close",
+        "emits": "void"
+      },
+      {
+        "name": "cancel",
+        "emits": "void"
+      },
+      {
+        "name": "confirm",
+        "emits": "void"
+      }
+    ],
+    "slots": [
+      "(default)"
+    ],
+    "material": [],
+    "shapes": {},
+    "usesComponents": [
+      "IconComponent",
+      "ButtonComponent"
+    ]
+  },
+  {
+    "class": "FooterComponent",
+    "selector": "app-footer",
+    "exported": true,
+    "file": "projects/uilib/src/lib/footer/footer.component.ts",
+    "inputs": [
+      {
+        "name": "platform",
+        "type": "FooterPlatform",
+        "resolved": "'TC' | 'WLMP'",
+        "literals": [
+          "TC",
+          "WLMP"
+        ],
+        "default": "'TC'"
+      },
+      {
+        "name": "tcLinks",
+        "type": "string[]",
+        "literals": [],
+        "default": "[...DEFAULT_TC_LINKS]"
+      },
+      {
+        "name": "wlmpMenuLinks",
+        "type": "string[]",
+        "literals": [],
+        "default": "[...DEFAULT_WLMP_MENU_LINKS]"
+      },
+      {
+        "name": "tagline",
+        "literals": [],
+        "default": "'We provide the tools, resources and people to simplify the delivery of cloud solutions.'"
+      },
+      {
+        "name": "contactEmail",
+        "literals": [],
+        "default": "'sales@techdata.com'"
+      },
+      {
+        "name": "copyrightText",
+        "literals": [],
+        "default": "'⓪ Tech Data Corporation, 2021 Tech Data and Tech Data logo are registered trademarks of Tech Data Corporation in the United States and Other countries. All other trademarks are the property of their respective owners.'"
+      }
+    ],
+    "outputs": [],
+    "slots": [],
+    "material": [
+      "MatIconModule"
+    ],
+    "shapes": {},
+    "usesComponents": []
+  },
+  {
+    "class": "HeaderComponent",
+    "selector": "appcore-header",
+    "exported": true,
+    "file": "projects/uilib/src/lib/header/header.component.ts",
+    "inputs": [
+      {
+        "name": "type",
+        "type": "HeaderType",
+        "resolved": "'H1' | 'H2' | 'H3' | 'H4' | 'H5'",
+        "literals": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "default": "'H1'"
+      },
+      {
+        "name": "title",
+        "literals": [],
+        "default": "'Header Label'"
+      },
+      {
+        "name": "subtitle",
+        "literals": [],
+        "default": "'Text'"
+      },
+      {
+        "name": "showBreadcrumb",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showImage",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showBackIcon",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "showLogo",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showText",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "showBadge1",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showBadge2",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showBadge3",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showBadge4",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showSearch",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showButtonSet",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showComboButton",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showActionBar",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showIconButton1",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showIconButton2",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showIconButton3",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showAvatar",
+        "literals": [],
+        "default": "false"
+      }
+    ],
+    "outputs": [],
+    "slots": [
+      "[logo]",
+      "[image]",
+      "[breadcrumb]",
+      "[badge1]",
+      "[badge2]",
+      "[badge3]",
+      "[badge4]",
+      "[search]",
+      "[buttonSet]",
+      "[comboButton]",
+      "[actionBar]",
+      "[iconButton1]",
+      "[iconButton2]",
+      "[iconButton3]",
+      "[avatar]"
+    ],
+    "material": [],
+    "shapes": {},
+    "usesComponents": [
+      "IconComponent"
+    ]
+  },
+  {
+    "class": "IconComponent",
+    "selector": "app-icon",
+    "exported": true,
+    "file": "projects/uilib/src/lib/icon/icon.component.ts",
+    "inputs": [
+      {
+        "name": "icon",
+        "type": "string",
+        "literals": []
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "literals": []
+      },
+      {
+        "name": "iconSet",
+        "type": "'material' | 'asset'",
+        "literals": [
+          "material",
+          "asset"
+        ],
+        "default": "'material'"
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "literals": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "'md'"
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "literals": []
+      },
+      {
+        "name": "color",
+        "type": "'primary' | 'neutral' | 'default'",
+        "literals": [
+          "primary",
+          "neutral",
+          "default"
+        ],
+        "default": "'default'"
+      },
+      {
+        "name": "background",
+        "type": "'primary' | 'neutral' | 'default'",
+        "literals": [
+          "primary",
+          "neutral",
+          "default"
+        ],
+        "default": "'default'"
+      }
+    ],
+    "outputs": [],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": []
+  },
+  {
+    "class": "InputComponent",
+    "selector": "appcore-input",
+    "exported": true,
+    "file": "projects/uilib/src/lib/input/input.component.ts",
+    "inputs": [
+      {
+        "name": "label",
+        "literals": [],
+        "default": "'Label'"
+      },
+      {
+        "name": "placeholder",
+        "literals": [],
+        "default": "'Placeholder'"
+      },
+      {
+        "name": "helpText",
+        "literals": [],
+        "default": "'Help Text'"
+      },
+      {
+        "name": "value",
+        "type": "string | number | null",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "required",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "state",
+        "type": "InputState",
+        "resolved": "'default' | 'hover' | 'active' | 'entered' | 'disabled' | 'error' | 'error-active'",
+        "literals": [
+          "default",
+          "hover",
+          "active",
+          "entered",
+          "disabled",
+          "error",
+          "error-active"
+        ],
+        "default": "'default'"
+      },
+      {
+        "name": "type",
+        "type": "InputType",
+        "resolved": "'default' | 'prefix-suffix' | 'with-separator'",
+        "literals": [
+          "default",
+          "prefix-suffix",
+          "with-separator"
+        ],
+        "default": "'default'"
+      },
+      {
+        "name": "layout",
+        "type": "InputLayout",
+        "resolved": "'vertical' | 'horizontal'",
+        "literals": [
+          "vertical",
+          "horizontal"
+        ],
+        "default": "'vertical'"
+      },
+      {
+        "name": "size",
+        "type": "InputSize",
+        "resolved": "'small' | 'large'",
+        "literals": [
+          "small",
+          "large"
+        ],
+        "default": "'large'"
+      },
+      {
+        "name": "nativeType",
+        "type": "'text' | 'password' | 'email' | 'number' | 'search' | 'tel' | 'url'",
+        "literals": [
+          "text",
+          "password",
+          "email",
+          "number",
+          "search",
+          "tel",
+          "url"
+        ],
+        "default": "'text'"
+      },
+      {
+        "name": "showLabel",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "showHelpText",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "showInfoIcon",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "prefixIconName",
+        "type": "string",
+        "literals": []
+      },
+      {
+        "name": "suffixIconName",
+        "type": "string",
+        "literals": []
+      },
+      {
+        "name": "prefixText",
+        "type": "string",
+        "literals": []
+      },
+      {
+        "name": "suffixText",
+        "type": "string",
+        "literals": []
+      }
+    ],
+    "outputs": [
+      {
+        "name": "valueChange",
+        "emits": "string | number | null"
+      },
+      {
+        "name": "inputFocus",
+        "emits": "FocusEvent"
+      },
+      {
+        "name": "inputBlur",
+        "emits": "FocusEvent"
+      },
+      {
+        "name": "keydown",
+        "emits": "KeyboardEvent"
+      },
+      {
+        "name": "keyup",
+        "emits": "KeyboardEvent"
+      },
+      {
+        "name": "enter",
+        "emits": "Event"
+      },
+      {
+        "name": "paste",
+        "emits": "ClipboardEvent"
+      },
+      {
+        "name": "cleared",
+        "emits": "void"
+      },
+      {
+        "name": "infoClick",
+        "emits": "MouseEvent"
+      }
+    ],
+    "slots": [
+      "[appcoreLabelSuffix]",
+      "[appcorePrefix]",
+      "[appcoreSuffix]"
+    ],
+    "material": [
+      "MatFormFieldModule",
+      "MatInputModule"
+    ],
+    "shapes": {},
+    "usesComponents": [
+      "IconComponent"
+    ]
+  },
+  {
+    "class": "ContentLoaderDotsComponent",
+    "selector": "appcore-content-loader-dots",
+    "exported": true,
+    "file": "projects/uilib/src/lib/loader/content-loader-dots.component.ts",
+    "inputs": [],
+    "outputs": [],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": []
+  },
+  {
+    "class": "InlineLoaderWithTextComponent",
+    "selector": "appcore-inline-loader-with-text",
+    "exported": true,
+    "file": "projects/uilib/src/lib/loader/inline-loader-with-text.component.ts",
+    "inputs": [
+      {
+        "name": "state",
+        "type": "InlineLoaderState",
+        "resolved": "'Active' | 'Success' | 'Error'",
+        "literals": [
+          "Active",
+          "Success",
+          "Error"
+        ],
+        "default": "'Active'"
+      },
+      {
+        "name": "label",
+        "literals": [],
+        "default": "'Label'"
+      }
+    ],
+    "outputs": [],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": [
+      "InlineLoaderComponent"
+    ]
+  },
+  {
+    "class": "InlineLoaderComponent",
+    "selector": "appcore-inline-loader",
+    "exported": true,
+    "file": "projects/uilib/src/lib/loader/inline-loader.component.ts",
+    "inputs": [],
+    "outputs": [],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": []
+  },
+  {
+    "class": "OverlayComponent",
+    "selector": "appcore-overlay",
+    "exported": true,
+    "file": "projects/uilib/src/lib/loader/overlay.component.ts",
+    "inputs": [
+      {
+        "name": "visible",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "type",
+        "type": "OverlayType",
+        "resolved": "'Light' | 'Dark'",
+        "literals": [
+          "Light",
+          "Dark"
+        ],
+        "default": "'Light'"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "overlayClick",
+        "emits": "void"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": []
+  },
+  {
+    "class": "PageLoaderComponent",
+    "selector": "appcore-page-loader",
+    "exported": true,
+    "file": "projects/uilib/src/lib/loader/page-loader.component.ts",
+    "inputs": [
+      {
+        "name": "visible",
+        "literals": [],
+        "default": "true"
+      }
+    ],
+    "outputs": [],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": []
+  },
+  {
+    "class": "ModalComponent",
+    "selector": "appcore-modal",
+    "exported": true,
+    "file": "projects/uilib/src/lib/modal/modal.component.ts",
+    "inputs": [
+      {
+        "name": "visible",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "size",
+        "type": "ModalSize",
+        "resolved": "'S' | 'M' | 'L' | 'XL'",
+        "literals": [
+          "S",
+          "M",
+          "L",
+          "XL"
+        ],
+        "default": "'S'"
+      },
+      {
+        "name": "title",
+        "literals": [],
+        "default": "'Header Label'"
+      },
+      {
+        "name": "subtitle",
+        "literals": [],
+        "default": "'Text'"
+      },
+      {
+        "name": "cancelLabel",
+        "literals": [],
+        "default": "'Cancel'"
+      },
+      {
+        "name": "confirmLabel",
+        "literals": [],
+        "default": "'Confirm'"
+      },
+      {
+        "name": "closeOnOverlayClick",
+        "literals": [],
+        "default": "false"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "close",
+        "emits": "void"
+      },
+      {
+        "name": "cancel",
+        "emits": "void"
+      },
+      {
+        "name": "confirm",
+        "emits": "void"
+      }
+    ],
+    "slots": [
+      "(default)"
+    ],
+    "material": [],
+    "shapes": {},
+    "usesComponents": [
+      "IconComponent",
+      "ButtonComponent"
+    ]
+  },
+  {
+    "class": "NavBarComponent",
+    "selector": "app-nav-bar",
+    "exported": true,
+    "file": "projects/uilib/src/lib/nav-bar/nav-bar.component.ts",
+    "inputs": [
+      {
+        "name": "platform",
+        "type": "NavBarPlatform",
+        "resolved": "'CCP' | 'WLMP' | 'CBOT'",
+        "literals": [
+          "CCP",
+          "WLMP",
+          "CBOT"
+        ],
+        "default": "'CCP'"
+      },
+      {
+        "name": "navItems",
+        "type": "string[]",
+        "literals": [],
+        "default": "[...DEFAULT_NAV_ITEMS]"
+      },
+      {
+        "name": "activeItem",
+        "literals": [],
+        "default": "'Dashboard'"
+      },
+      {
+        "name": "cartCount",
+        "literals": [],
+        "default": "0"
+      },
+      {
+        "name": "userName",
+        "literals": [],
+        "default": "'SMP RESELLER'"
+      },
+      {
+        "name": "marketplaceName",
+        "literals": [],
+        "default": "'Marketplace'"
+      },
+      {
+        "name": "loggedInUser",
+        "literals": [],
+        "default": "'John Doe'"
+      },
+      {
+        "name": "searchPlaceholder",
+        "literals": [],
+        "default": "'Global Search'"
+      },
+      {
+        "name": "searchValue",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "searchOpen",
+        "literals": [],
+        "default": "false"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "navItemClick",
+        "emits": "string"
+      },
+      {
+        "name": "searchOpenChange",
+        "emits": "boolean"
+      },
+      {
+        "name": "searchValueChange",
+        "emits": "string"
+      },
+      {
+        "name": "searchSubmit",
+        "emits": "string"
+      }
+    ],
+    "slots": [
+      "[searchResults]"
+    ],
+    "material": [
+      "MatIconModule"
+    ],
+    "shapes": {},
+    "usesComponents": []
+  },
+  {
+    "class": "NumericStepperComponent",
+    "selector": "appcore-numeric-stepper",
+    "exported": true,
+    "file": "projects/uilib/src/lib/numeric-stepper/numeric-stepper.component.ts",
+    "inputs": [
+      {
+        "name": "variant",
+        "type": "NumericStepperVariant",
+        "resolved": "'left-input' | 'center-input'",
+        "literals": [
+          "left-input",
+          "center-input"
+        ],
+        "default": "'left-input'"
+      },
+      {
+        "name": "labelPosition",
+        "type": "NumericStepperLabelPosition",
+        "resolved": "'vertical' | 'horizontal'",
+        "literals": [
+          "vertical",
+          "horizontal"
+        ],
+        "default": "'vertical'"
+      },
+      {
+        "name": "label",
+        "literals": [],
+        "default": "'Label'"
+      },
+      {
+        "name": "required",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "value",
+        "literals": [],
+        "default": "0"
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "literals": []
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "literals": []
+      },
+      {
+        "name": "step",
+        "literals": [],
+        "default": "1"
+      },
+      {
+        "name": "disabled",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "error",
+        "literals": [],
+        "default": "false"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "valueChange",
+        "emits": "number"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": []
+  },
+  {
+    "class": "ProgressStepperComponent",
+    "selector": "app-progress-stepper",
+    "exported": true,
+    "file": "projects/uilib/src/lib/progress-stepper/progress-stepper.component.ts",
+    "inputs": [
+      {
+        "name": "steps",
+        "type": "StepItem[]",
+        "literals": [],
+        "default": "[]"
+      },
+      {
+        "name": "orientation",
+        "type": "'horizontal' | 'vertical'",
+        "literals": [
+          "horizontal",
+          "vertical"
+        ],
+        "default": "'horizontal'"
+      },
+      {
+        "name": "type",
+        "type": "'default' | 'icon'",
+        "literals": [
+          "default",
+          "icon"
+        ],
+        "default": "'default'"
+      }
+    ],
+    "outputs": [],
+    "slots": [],
+    "material": [
+      "MatIconModule"
+    ],
+    "shapes": {
+      "StepItem": "{ label: string; state: StepState; icon?: string; }"
+    },
+    "usesComponents": []
+  },
+  {
+    "class": "RadioButtonGroupComponent",
+    "selector": "appcore-radio-button-group",
+    "exported": true,
+    "file": "projects/uilib/src/lib/radio-button/radio-button-group.component.ts",
+    "inputs": [
+      {
+        "name": "items",
+        "type": "RadioButtonItem[]",
+        "literals": [],
+        "default": "[]"
+      },
+      {
+        "name": "value",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "groupLabel",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "groupDescription",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "orientation",
+        "type": "RadioGroupOrientation",
+        "resolved": "'vertical' | 'horizontal' | 'horizontal-next-row'",
+        "literals": [
+          "vertical",
+          "horizontal",
+          "horizontal-next-row"
+        ],
+        "default": "'vertical'"
+      },
+      {
+        "name": "size",
+        "type": "RadioButtonSize",
+        "literals": [],
+        "default": "'md'"
+      },
+      {
+        "name": "disabled",
+        "literals": [],
+        "default": "false"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "valueChange",
+        "emits": "string"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {
+      "RadioButtonItem": "{ id: string; label: string; value: string; disabled?: boolean; }"
+    },
+    "usesComponents": [
+      "RadioButtonComponent"
+    ]
+  },
+  {
+    "class": "RadioButtonComponent",
+    "selector": "appcore-radio-button",
+    "exported": true,
+    "file": "projects/uilib/src/lib/radio-button/radio-button.component.ts",
+    "inputs": [
+      {
+        "name": "label",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "ariaLabel",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "checked",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "name",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "value",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "disabled",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "size",
+        "type": "RadioButtonSize",
+        "resolved": "'sm' | 'md' | 'lg'",
+        "literals": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "'md'"
+      },
+      {
+        "name": "inputId",
+        "literals": [],
+        "default": "''"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "valueChange",
+        "emits": "string"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": []
+  },
+  {
+    "class": "SegmentedControlItemComponent",
+    "selector": "app-segmented-control-item",
+    "exported": true,
+    "file": "projects/uilib/src/lib/segmented-control/segmented-control-item.component.ts",
+    "inputs": [
+      {
+        "name": "label",
+        "literals": [],
+        "default": "'Label'"
+      },
+      {
+        "name": "size",
+        "type": "SegmentSize",
+        "resolved": "'S' | 'M' | 'L'",
+        "literals": [
+          "S",
+          "M",
+          "L"
+        ],
+        "default": "'M'"
+      },
+      {
+        "name": "state",
+        "type": "SegmentState",
+        "resolved": "'default' | 'hover' | 'selected' | 'disabled' | 'disabled-selected'",
+        "literals": [
+          "default",
+          "hover",
+          "selected",
+          "disabled",
+          "disabled-selected"
+        ],
+        "default": "'default'"
+      },
+      {
+        "name": "showIcon",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "iconName",
+        "literals": [],
+        "default": "'add'"
+      },
+      {
+        "name": "iconSet",
+        "type": "'material' | 'asset'",
+        "literals": [
+          "material",
+          "asset"
+        ],
+        "default": "'material'"
+      },
+      {
+        "name": "iconSrc",
+        "type": "string",
+        "literals": []
+      }
+    ],
+    "outputs": [
+      {
+        "name": "itemClick",
+        "emits": "void"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": [
+      "IconComponent"
+    ]
+  },
+  {
+    "class": "SegmentedControlComponent",
+    "selector": "app-segmented-control",
+    "exported": true,
+    "file": "projects/uilib/src/lib/segmented-control/segmented-control.component.ts",
+    "inputs": [
+      {
+        "name": "items",
+        "type": "SegmentItem[]",
+        "literals": [],
+        "default": "(see source)"
+      },
+      {
+        "name": "size",
+        "type": "SegmentSize",
+        "literals": [],
+        "default": "'M'"
+      },
+      {
+        "name": "selectedIndex",
+        "literals": [],
+        "default": "0"
+      },
+      {
+        "name": "disabled",
+        "literals": [],
+        "default": "false"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "selectedIndexChange",
+        "emits": "number"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {
+      "SegmentItem": "{ label: string; icon?: string; iconSet?: 'material' | 'asset'; iconSrc?: string; disabled?: boolean; }"
+    },
+    "usesComponents": [
+      "SegmentedControlItemComponent"
+    ]
+  },
+  {
+    "class": "SideNavBarComponent",
+    "selector": "app-side-nav-bar",
+    "exported": true,
+    "file": "projects/uilib/src/lib/side-nav-bar/side-nav-bar.component.ts",
+    "inputs": [
+      {
+        "name": "navStyle",
+        "type": "SideNavBarStyle",
+        "resolved": "'with-back-button' | 'with-header'",
+        "literals": [
+          "with-back-button",
+          "with-header"
+        ],
+        "default": "'with-back-button'"
+      },
+      {
+        "name": "backButtonLabel",
+        "literals": [],
+        "default": "'All Customers'"
+      },
+      {
+        "name": "headerTitle",
+        "literals": [],
+        "default": "'Products'"
+      },
+      {
+        "name": "headerIcon",
+        "literals": [],
+        "default": "'category'"
+      },
+      {
+        "name": "activeItem",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "navItems",
+        "type": "TreeNavItem[]",
+        "literals": [],
+        "default": "[]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "backClick",
+        "emits": "void"
+      },
+      {
+        "name": "itemClick",
+        "emits": "TreeNavItem"
+      }
+    ],
+    "slots": [],
+    "material": [
+      "MatIconModule"
+    ],
+    "shapes": {
+      "TreeNavItem": "{ label: string; level?: 1 | 2; hasChildren?: boolean; isExpanded?: boolean; children?: TreeNavItem[]; }"
+    },
+    "usesComponents": []
+  },
+  {
+    "class": "ToggleComponent",
+    "selector": "appcore-toggle",
+    "exported": true,
+    "file": "projects/uilib/src/lib/toggle/toggle.component.ts",
+    "inputs": [
+      {
+        "name": "label",
+        "literals": [],
+        "default": "''"
+      },
+      {
+        "name": "checked",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "disabled",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "size",
+        "type": "ToggleSize",
+        "resolved": "'sm' | 'md' | 'lg'",
+        "literals": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "'md'"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "checkedChange",
+        "emits": "boolean"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": []
+  },
+  {
+    "class": "TreeViewItemComponent",
+    "selector": "app-tree-view-item",
+    "exported": true,
+    "file": "projects/uilib/src/lib/tree-view/tree-view-item.component.ts",
+    "inputs": [
+      {
+        "name": "label",
+        "type": "string",
+        "literals": [],
+        "default": "'Label'"
+      },
+      {
+        "name": "level",
+        "type": "TreeViewLevel",
+        "resolved": "1 | 2 | 3 | 4",
+        "literals": [],
+        "default": "1"
+      },
+      {
+        "name": "type",
+        "type": "TreeViewType",
+        "resolved": "'global' | 'local'",
+        "literals": [
+          "global",
+          "local"
+        ],
+        "default": "'global'"
+      },
+      {
+        "name": "state",
+        "type": "TreeViewItemState",
+        "resolved": "'default' | 'hover' | 'pressed' | 'selected' | 'disabled'",
+        "literals": [
+          "default",
+          "hover",
+          "pressed",
+          "selected",
+          "disabled"
+        ],
+        "default": "'default'"
+      },
+      {
+        "name": "expanded",
+        "type": "boolean",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "hasChildren",
+        "type": "boolean",
+        "literals": [],
+        "default": "false"
+      },
+      {
+        "name": "showPrefixIcon",
+        "type": "boolean",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "prefixIcon",
+        "type": "string",
+        "literals": [],
+        "default": "'add'"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "itemClick",
+        "emits": "void"
+      },
+      {
+        "name": "expandToggle",
+        "emits": "void"
+      }
+    ],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": [
+      "IconComponent"
+    ]
+  },
+  {
+    "class": "TreeViewComponent",
+    "selector": "app-tree-view",
+    "exported": true,
+    "file": "projects/uilib/src/lib/tree-view/tree-view.component.ts",
+    "inputs": [
+      {
+        "name": "nodes",
+        "type": "TreeViewNode[]",
+        "literals": [],
+        "default": "DEFAULT_NODES"
+      },
+      {
+        "name": "type",
+        "type": "TreeViewType",
+        "literals": [],
+        "default": "'global'"
+      },
+      {
+        "name": "showIcons",
+        "type": "boolean",
+        "literals": [],
+        "default": "true"
+      },
+      {
+        "name": "selectedNode",
+        "type": "TreeViewNode | null",
+        "literals": [],
+        "default": "null"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "nodeSelect",
+        "emits": "TreeViewNode"
+      },
+      {
+        "name": "nodeToggle",
+        "emits": "{ node: TreeViewNode; expanded: boolean }"
+      }
+    ],
+    "slots": [],
+    "material": [
+      "MatTreeModule"
+    ],
+    "shapes": {
+      "TreeViewNode": "{ label: string; icon?: string; disabled?: boolean; children?: TreeViewNode[]; data?: unknown; }",
+      "TreeViewFlatNode": "{ label: string; icon?: string; disabled?: boolean; data?: unknown; level: number; expandable: boolean; _source: TreeViewNode; }"
+    },
+    "usesComponents": [
+      "TreeViewItemComponent"
+    ]
+  },
+  {
+    "class": "UilibComponent",
+    "selector": "lib-uilib",
+    "exported": true,
+    "file": "projects/uilib/src/lib/uilib.component.ts",
+    "inputs": [],
+    "outputs": [],
+    "slots": [],
+    "material": [],
+    "shapes": {},
+    "usesComponents": []
+  }
+]
