@@ -9,6 +9,16 @@
       "glob": "**/*.scss",
       "input": "src/styles",
       "output": "styles"
+    },
+    {
+      "glob": "**/*",
+      "input": "skills",
+      "output": "skills"
+    },
+    {
+      "glob": "install-skills.mjs",
+      "input": "bin",
+      "output": "bin"
     }
   ]
 }

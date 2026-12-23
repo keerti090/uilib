@@ -7,6 +7,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildTable, currentBlock } from './token-table.mjs';
+import { skillBundle, BUNDLE_DIR, SKILLS_DIR, PACKAGE_SKILLS_DIR, walk } from './build-skills.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const AI = join(HERE, '..');
@@ -275,6 +276,20 @@ if (docs['design-foundations.md'] && existsSync(join(HERE, 'figma-variables.css'
   const cur = currentBlock(docs['design-foundations.md']);
   if (cur === null) add('ERROR', 'design-foundations.md', 'section 1.8 markers (figma-tokens:start / end) are missing');
   else if (cur !== buildTable()) add('ERROR', 'design-foundations.md', 'section 1.8 is stale: run node ai/eval-pack/token-table.mjs');
+}
+
+// the docs copied into the skill folder must equal ai/
+{
+  const rel = '.github/skills/uilib-design-system/ai';
+  for (const [name, text] of skillBundle()) {
+    const f = join(BUNDLE_DIR, name);
+    if (!existsSync(f)) add('ERROR', rel, `${name} is missing from the skill bundle: run node ai/eval-pack/build-skills.mjs`);
+    else if (readFileSync(f, 'utf8') !== text) add('ERROR', rel, `${name} is stale in the skill bundle: run node ai/eval-pack/build-skills.mjs`);
+  }
+  // projects/uilib/skills (shipped in the npm package) must mirror .github/skills
+  const src = walk(SKILLS_DIR), mirror = walk(PACKAGE_SKILLS_DIR);
+  const same = src.size === mirror.size && [...src].every(([k, v]) => mirror.get(k) === v);
+  if (!same) add('ERROR', 'projects/uilib/skills', 'does not mirror .github/skills: run node ai/eval-pack/build-skills.mjs');
 }
 
 // ---------- report ----------
