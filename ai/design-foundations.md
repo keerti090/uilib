@@ -24,6 +24,13 @@ How to reference a token, from best to last resort:
 
 ### 1.1 Roles (aliases) and their tokens
 
+**Names from Figma win.** When the Figma MCP returns a variable name (`--Surface-Primary-Default`, `--Content-Neutral-Body2`,
+`--Spacing-5`), use the matching SCSS variable exactly as in the table in 1.8, not an alias and never a hex. The rule is mechanical:
+`--Surface-/Content-/Border-X` → `$color-tokens-surface-/content-/border-x` (lowercase), `--Colors-Neutral-Gray-80` → `$primitives-colors-neutral-gray-80`,
+`--Numbers-N` → `$primitives-numbers-N`, `--Spacing-/Padding-/Corner-Radius-/Weight-/Size-N` → `$number-tokens-…-N`,
+`--Others-N` → `$number-tokens-other-N`. Use an alias below only when Figma gave no variable. If a variable has no SCSS token,
+report it as a gap; do not invent one. `node ai/eval-pack/check-docs.mjs` verifies every Figma variable exists in the SCSS with the same value.
+
 | Alias | Library token | Hex | Use |
 | --- | --- | --- | --- |
 | `$primary-main` | `$color-tokens-surface-primary-default` (blue-60) | #0C558C | Primary buttons, links, selection, app bar, brand focus |
@@ -67,20 +74,22 @@ How to reference a token, from best to last resort:
 
 ### 1.3 Accent colors (`others`): avatars, categories, charts
 
-Library tokens `$primitives-colors-others-<name>-dark` and `-light`:
+Library tokens `$primitives-colors-others-<name>-dark`, `-medium` and `-light`, mirrored as `$color-tokens-content-others-<name>-dark|medium|light`:
 
-| Name | Dark | Light |
-| --- | --- | --- |
-| `blue` | #1724B9 | #E7EFFF |
-| `green` | #00BD72 | #EBFAF4 |
-| `orange` | #F38416 | #FEF5EC |
-| `pink` | #F34971 | #FEF0F4 |
-| `purple` | #6239A9 | #E7DAFB |
-| `turquoise` | #0FBBE6 | #ECFAFD |
-| `yellow` | #F3C40B | #FEFAEB |
+| Name | Dark | Medium | Light |
+| --- | --- | --- | --- |
+| `blue` | #0262C9 | #51A5FF | #E7EFFF |
+| `green` | #00804D | #00C275 | #EBFAF4 |
+| `orange` | #B35A00 | #F57B2A | #FFF7F0 |
+| `pink` | #C63758 | #F3678F | #FEF0F4 |
+| `purple` | #6239A9 | #A87CE9 | #F6F0FF |
+| `turquoise` | #097B98 | #92CDDC | #ECFAFD |
+| `yellow` | #8C7000 | #F3C623 | #FEFAEB |
 
-Orange, pink, turquoise and yellow dark shades need **black text** for contrast; blue, purple, green use white
-(as `AppCore-avatar` does). For charts, use the dark shades as series colors and the light shades as fills.
+Every `-dark` shade has at least 4.7:1 contrast with white, so put **white** text on `-dark` fills; put **black** (`$text-primary`) on
+`-medium` fills (6:1 or better) and on `-light` tints. Do not put white text on `-medium`. For charts, use the dark shades as series
+colors, `-medium` for secondary series or hover, and the light shades as fills. The brand ramps `TDS Green` (`$primitives-colors-tds-green-green-10|20|30`)
+and `WLMP Blue` (`…-wlmp-wlmp-blue-10|20|30`) are for those two brands only; their semantic tokens are `…-td-synnex-*` and `…-wlmp-*` in 1.8.
 
 ### 1.4 Other fixed colors
 
@@ -95,7 +104,7 @@ Orange, pink, turquoise and yellow dark shades need **black text** for contrast;
 
 ### 1.5 Full primary blue ramp
 
-Library tokens `$primitives-colors-primary-blue-N`:
+Library tokens `$primitives-colors-primary-blue-N`. Figma defines only steps 10, 20, 60, 70 and 80; steps 30, 40, 50, 90 and 100 exist in the SCSS only (marked `// not in Figma`), so do not reach for them when a design names a Figma variable:
 
 | Step | Hex | Step | Hex |
 | --- | --- | --- | --- |
@@ -121,13 +130,21 @@ Interaction states follow **default → hover → pressed**, one step darker eac
 | `$color-tokens-surface-error-*` | error | error-75 | error-100 |
 | `$color-tokens-surface-success-*` | success | success-75 | success-100 |
 | `$color-tokens-surface-warning-*` | warning | warning-75 | warning-100 |
-| `$color-tokens-surface-neutral-white-*` | white | gray-40 | gray-50 |
+| `$color-tokens-surface-neutral-white` (default has **no** `-default` suffix), `…-white-hover`, `…-white-pressed` | white | gray-40 | gray-50 |
 | `$color-tokens-surface-neutral-black-*` | gray-100 | gray-90 | black |
+| `$color-tokens-surface-secondary-*` (orange) | orange-60 | orange-70 | orange-80 |
+| `$color-tokens-content-<primary|error|success|warning|secondary>-*` | same ramp as the matching surface | | |
+
+Other surface tokens: `…-neutral-white-disabled` and `…-neutral-white-faded` = gray-30; every status has `-background-light` (step 0) and
+`-background-dark` (step 25); `…-surface-tertiary-*` = cyan (`-default`, `-background-dark`, `-background-light`); TD-Synnex and WLMP brands have
+`-default`, `-background-dark`, `-background-light`. The full list with values is in 1.8.
 
 Content (text) roles: `$color-tokens-content-neutral-display-heading1-label1-selected` = black,
 `…-heading2-label2-body1` = gray-90, `…-body2` = gray-80, `…-disabled` = gray-60, `…-button-darkbg` = white.
-Border roles: `$color-tokens-border-neutral-light-stroke-divider` = gray-50, `…-dark-stroke-divider` = gray-70,
-`$color-tokens-border-primary-default` = blue-60, `…-primary-light` = blue-20.
+Border roles: `$color-tokens-border-neutral-light-stroke-divider` = gray-50, `…-dark-stroke-divider` = gray-70. Status and brand borders come in
+`-dark` (the strong colour, e.g. `$color-tokens-border-primary-dark` = blue-60) and `-light` (e.g. `…-primary-light` = blue-20). The old
+`$color-tokens-border-<primary|secondary|success|warning>-default` names still compile but are deprecated; write `-dark`.
+`$color-tokens-border-focus-blue-focus-a11y` is the focus-ring colour.
 
 ### 1.7 Color usage rules
 
@@ -137,6 +154,200 @@ Border roles: `$color-tokens-border-neutral-light-stroke-divider` = gray-50, `�
   (except warning: use `$text-primary`).
 - Max one saturated fill per card (e.g. the primary button). Badges use `Toned` or `Outlined` in dense views.
 - Disabled = `$text-disabled` text on `$gray-30` fill; never lower opacity on the whole control as the only cue.
+
+### 1.8 Figma variable → SCSS token (every semantic and spacing variable)
+
+Generated from `ai/eval-pack/figma-variables.css`; regenerate with `node ai/eval-pack/token-table.mjs` after re-exporting the variables from Figma.
+Primitives follow the rule in 1.1 (`--Colors-Neutral-Gray-80` → `$primitives-colors-neutral-gray-80`).
+
+<!-- figma-tokens:start (generated by ai/eval-pack/token-table.mjs; do not edit by hand) -->
+
+**Surface**
+
+| Figma variable | SCSS token | Value |
+| --- | --- | --- |
+| `--Surface-Error-Background-Dark` | `$color-tokens-surface-error-background-dark` | #FFDADC |
+| `--Surface-Error-Background-Light` | `$color-tokens-surface-error-background-light` | #FFEEEF |
+| `--Surface-Error-Default` | `$color-tokens-surface-error-default` | #D2222D |
+| `--Surface-Error-Hover` | `$color-tokens-surface-error-hover` | #B01D26 |
+| `--Surface-Error-Pressed` | `$color-tokens-surface-error-pressed` | #A01A22 |
+| `--Surface-Neutral-Black-Default` | `$color-tokens-surface-neutral-black-default` | #252525 |
+| `--Surface-Neutral-Black-Hover` | `$color-tokens-surface-neutral-black-hover` | #3D3D3D |
+| `--Surface-Neutral-Black-Pressed` | `$color-tokens-surface-neutral-black-pressed` | #111111 |
+| `--Surface-Neutral-White` | `$color-tokens-surface-neutral-white` | #FFFFFF |
+| `--Surface-Neutral-White-Disabled` | `$color-tokens-surface-neutral-white-disabled` | #F5F5F5 |
+| `--Surface-Neutral-White-Faded` | `$color-tokens-surface-neutral-white-faded` | #F5F5F5 |
+| `--Surface-Neutral-White-Hover` | `$color-tokens-surface-neutral-white-hover` | #EBEBEB |
+| `--Surface-Neutral-White-Pressed` | `$color-tokens-surface-neutral-white-pressed` | #CCCCCC |
+| `--Surface-Primary-Background-Dark` | `$color-tokens-surface-primary-background-dark` | #CEDDE8 |
+| `--Surface-Primary-Background-Light` | `$color-tokens-surface-primary-background-light` | #E7EEF3 |
+| `--Surface-Primary-Default` | `$color-tokens-surface-primary-default` | #0C558C |
+| `--Surface-Primary-Hover` | `$color-tokens-surface-primary-hover` | #0C5082 |
+| `--Surface-Primary-Pressed` | `$color-tokens-surface-primary-pressed` | #0E3F65 |
+| `--Surface-Secondary-Background` | `$color-tokens-surface-secondary-background` | #FFF7EB |
+| `--Surface-Secondary-Default` | `$color-tokens-surface-secondary-default` | #FB9500 |
+| `--Surface-Secondary-Hover` | `$color-tokens-surface-secondary-hover` | #D68003 |
+| `--Surface-Secondary-Pressed` | `$color-tokens-surface-secondary-pressed` | #B06B05 |
+| `--Surface-Success-Background-Dark` | `$color-tokens-surface-success-background-dark` | #D2F4D2 |
+| `--Surface-Success-Background-Light` | `$color-tokens-surface-success-background-light` | #EEFFEE |
+| `--Surface-Success-Default` | `$color-tokens-surface-success-default` | #238823 |
+| `--Surface-Success-Hover` | `$color-tokens-surface-success-hover` | #1B671B |
+| `--Surface-Success-Pressed` | `$color-tokens-surface-success-pressed` | #155215 |
+| `--Surface-TD-Synnex-Background-Dark` | `$color-tokens-surface-td-synnex-background-dark` | #B8D0D0 |
+| `--Surface-TD-Synnex-Background-Light` | `$color-tokens-surface-td-synnex-background-light` | #E0EBEB |
+| `--Surface-TD-Synnex-Default` | `$color-tokens-surface-td-synnex-default` | #005758 |
+| `--Surface-Tertiary-Background-Dark` | `$color-tokens-surface-tertiary-background-dark` | #D5F1F5 |
+| `--Surface-Tertiary-Background-Light` | `$color-tokens-surface-tertiary-background-light` | #F1FAFC |
+| `--Surface-Tertiary-Default` | `$color-tokens-surface-tertiary-default` | #24B9D5 |
+| `--Surface-Warning-Background-Dark` | `$color-tokens-surface-warning-background-dark` | #FFF2CC |
+| `--Surface-Warning-Background-Light` | `$color-tokens-surface-warning-background-light` | #FFF7E0 |
+| `--Surface-Warning-Default` | `$color-tokens-surface-warning-default` | #FFBF00 |
+| `--Surface-Warning-Hover` | `$color-tokens-surface-warning-hover` | #C29100 |
+| `--Surface-Warning-Pressed` | `$color-tokens-surface-warning-pressed` | #997300 |
+| `--Surface-WLMP-Background-Dark` | `$color-tokens-surface-wlmp-background-dark` | #D7E3F0 |
+| `--Surface-WLMP-Background-Light` | `$color-tokens-surface-wlmp-background-light` | #E7EEF6 |
+| `--Surface-WLMP-Default` | `$color-tokens-surface-wlmp-default` | #3674B2 |
+
+**Content (text and icons)**
+
+| Figma variable | SCSS token | Value |
+| --- | --- | --- |
+| `--Content-Error-Default` | `$color-tokens-content-error-default` | #D2222D |
+| `--Content-Error-Hover` | `$color-tokens-content-error-hover` | #B01D26 |
+| `--Content-Error-Pressed` | `$color-tokens-content-error-pressed` | #A01A22 |
+| `--Content-Hyperlink-Opened-Default` | `$color-tokens-content-hyperlink-opened-default` | #800080 |
+| `--Content-Hyperlink-Opened-Hover` | `$color-tokens-content-hyperlink-opened-hover` | #610061 |
+| `--Content-Hyperlink-Opened-Pressed` | `$color-tokens-content-hyperlink-opened-pressed` | #4D004D |
+| `--Content-Hyperlink-Unopened-Default` | `$color-tokens-content-hyperlink-unopened-default` | #0000FF |
+| `--Content-Hyperlink-Unopened-Hover` | `$color-tokens-content-hyperlink-unopened-hover` | #0000C2 |
+| `--Content-Hyperlink-Unopened-Pressed` | `$color-tokens-content-hyperlink-unopened-pressed` | #000099 |
+| `--Content-Neutral-Body2` | `$color-tokens-content-neutral-body2` | #525252 |
+| `--Content-Neutral-Button-DarkBG` | `$color-tokens-content-neutral-button-darkbg` | #FFFFFF |
+| `--Content-Neutral-Disabled` | `$color-tokens-content-neutral-disabled` | #A3A3A3 |
+| `--Content-Neutral-Display-Heading1-Label1-Selected` | `$color-tokens-content-neutral-display-heading1-label1-selected` | #111111 |
+| `--Content-Neutral-Heading2-Label2-Body1` | `$color-tokens-content-neutral-heading2-label2-body1` | #3D3D3D |
+| `--Content-Neutral-Hover` | `$color-tokens-content-neutral-hover` | #252525 |
+| `--Content-Others-Blue-dark` | `$color-tokens-content-others-blue-dark` | #0262C9 |
+| `--Content-Others-Blue-light` | `$color-tokens-content-others-blue-light` | #E7EFFF |
+| `--Content-Others-Blue-medium` | `$color-tokens-content-others-blue-medium` | #51A5FF |
+| `--Content-Others-Green-dark` | `$color-tokens-content-others-green-dark` | #00804D |
+| `--Content-Others-Green-light` | `$color-tokens-content-others-green-light` | #EBFAF4 |
+| `--Content-Others-Green-medium` | `$color-tokens-content-others-green-medium` | #00C275 |
+| `--Content-Others-Orange-dark` | `$color-tokens-content-others-orange-dark` | #B35A00 |
+| `--Content-Others-Orange-light` | `$color-tokens-content-others-orange-light` | #FFF7F0 |
+| `--Content-Others-Orange-medium` | `$color-tokens-content-others-orange-medium` | #F57B2A |
+| `--Content-Others-Pink-dark` | `$color-tokens-content-others-pink-dark` | #C63758 |
+| `--Content-Others-Pink-light` | `$color-tokens-content-others-pink-light` | #FEF0F4 |
+| `--Content-Others-Pink-medium` | `$color-tokens-content-others-pink-medium` | #F3678F |
+| `--Content-Others-Purple-dark` | `$color-tokens-content-others-purple-dark` | #6239A9 |
+| `--Content-Others-Purple-light` | `$color-tokens-content-others-purple-light` | #F6F0FF |
+| `--Content-Others-Purple-medium` | `$color-tokens-content-others-purple-medium` | #A87CE9 |
+| `--Content-Others-Turquoise-dark` | `$color-tokens-content-others-turquoise-dark` | #097B98 |
+| `--Content-Others-Turquoise-light` | `$color-tokens-content-others-turquoise-light` | #ECFAFD |
+| `--Content-Others-Turquoise-medium` | `$color-tokens-content-others-turquoise-medium` | #92CDDC |
+| `--Content-Others-Yellow-dark` | `$color-tokens-content-others-yellow-dark` | #8C7000 |
+| `--Content-Others-Yellow-light` | `$color-tokens-content-others-yellow-light` | #FEFAEB |
+| `--Content-Others-Yellow-medium` | `$color-tokens-content-others-yellow-medium` | #F3C623 |
+| `--Content-Primary-Default` | `$color-tokens-content-primary-default` | #0C558C |
+| `--Content-Primary-Hover` | `$color-tokens-content-primary-hover` | #0C5082 |
+| `--Content-Primary-Pressed` | `$color-tokens-content-primary-pressed` | #0E3F65 |
+| `--Content-Secondary-Default` | `$color-tokens-content-secondary-default` | #FB9500 |
+| `--Content-Secondary-Hover` | `$color-tokens-content-secondary-hover` | #D68003 |
+| `--Content-Secondary-Pressed` | `$color-tokens-content-secondary-pressed` | #B06B05 |
+| `--Content-Success-Default` | `$color-tokens-content-success-default` | #238823 |
+| `--Content-Success-Hover` | `$color-tokens-content-success-hover` | #1B671B |
+| `--Content-Success-Pressed` | `$color-tokens-content-success-pressed` | #155215 |
+| `--Content-TD-Synnex-Dark` | `$color-tokens-content-td-synnex-dark` | #005758 |
+| `--Content-TD-Synnex-Light` | `$color-tokens-content-td-synnex-light` | #E0EBEB |
+| `--Content-Tertiary-Dark` | `$color-tokens-content-tertiary-dark` | #24B9D5 |
+| `--Content-Tertiary-Light` | `$color-tokens-content-tertiary-light` | #D5F1F5 |
+| `--Content-Warning-Default` | `$color-tokens-content-warning-default` | #FFBF00 |
+| `--Content-Warning-Hover` | `$color-tokens-content-warning-hover` | #C29100 |
+| `--Content-Warning-Pressed` | `$color-tokens-content-warning-pressed` | #997300 |
+| `--Content-WLMP-Dark` | `$color-tokens-content-wlmp-dark` | #3674B2 |
+| `--Content-WLMP-Light` | `$color-tokens-content-wlmp-light` | #E7EEF6 |
+
+**Border**
+
+| Figma variable | SCSS token | Value |
+| --- | --- | --- |
+| `--Border-Error-Dark` | `$color-tokens-border-error-dark` | #D2222D |
+| `--Border-Error-Light` | `$color-tokens-border-error-light` | #DD575F |
+| `--Border-Focus-Blue-Focus-A11y` | `$color-tokens-border-focus-blue-focus-a11y` | #007BFF |
+| `--Border-Neutral-Dark-Stroke-Divider` | `$color-tokens-border-neutral-dark-stroke-divider` | #7A7A7A |
+| `--Border-Neutral-Light-Stroke-Divider` | `$color-tokens-border-neutral-light-stroke-divider` | #CCCCCC |
+| `--Border-Primary-Dark` | `$color-tokens-border-primary-dark` | #0C558C |
+| `--Border-Primary-Light` | `$color-tokens-border-primary-light` | #CEDDE8 |
+| `--Border-Secondary-Dark` | `$color-tokens-border-secondary-dark` | #FB9500 |
+| `--Border-Secondary-Light` | `$color-tokens-border-secondary-light` | #FED9A3 |
+| `--Border-Success-Dark` | `$color-tokens-border-success-dark` | #238823 |
+| `--Border-Success-Light` | `$color-tokens-border-success-light` | #58A558 |
+| `--Border-TD-Synnex-Dark` | `$color-tokens-border-td-synnex-dark` | #005758 |
+| `--Border-TD-Synnex-Light` | `$color-tokens-border-td-synnex-light` | #B8D0D0 |
+| `--Border-Tertiary-Dark` | `$color-tokens-border-tertiary-dark` | #24B9D5 |
+| `--Border-Tertiary-Light` | `$color-tokens-border-tertiary-light` | #D5F1F5 |
+| `--Border-Warning-Dark` | `$color-tokens-border-warning-dark` | #FFBF00 |
+| `--Border-Warning-Light` | `$color-tokens-border-warning-light` | #FFCE3D |
+| `--Border-WLMP-Dark` | `$color-tokens-border-wlmp-dark` | #3674B2 |
+| `--Border-WLMP-Light` | `$color-tokens-border-wlmp-light` | #D7E3F0 |
+
+**Spacing**
+
+| Figma variable | SCSS token | Value |
+| --- | --- | --- |
+| `--Spacing-1` | `$number-tokens-spacing-1` | 2px |
+| `--Spacing-2` | `$number-tokens-spacing-2` | 4px |
+| `--Spacing-3` | `$number-tokens-spacing-3` | 8px |
+| `--Spacing-4` | `$number-tokens-spacing-4` | 12px |
+| `--Spacing-5` | `$number-tokens-spacing-5` | 16px |
+| `--Spacing-6` | `$number-tokens-spacing-6` | 24px |
+| `--Spacing-7` | `$number-tokens-spacing-7` | 32px |
+| `--Spacing-8` | `$number-tokens-spacing-8` | 40px |
+| `--Spacing-9` | `$number-tokens-spacing-9` | 64px |
+| `--Spacing-10` | `$number-tokens-spacing-10` | 80px |
+
+**Padding**
+
+| Figma variable | SCSS token | Value |
+| --- | --- | --- |
+| `--Padding-1` | `$number-tokens-padding-1` | 2px |
+| `--Padding-2` | `$number-tokens-padding-2` | 4px |
+| `--Padding-3` | `$number-tokens-padding-3` | 8px |
+| `--Padding-5` | `$number-tokens-padding-5` | 12px |
+| `--Padding-6` | `$number-tokens-padding-6` | 16px |
+| `--Padding-8` | `$number-tokens-padding-8` | 24px |
+| `--Padding-9` | `$number-tokens-padding-9` | 28px |
+| `--Padding-10` | `$number-tokens-padding-10` | 32px |
+| `--Padding-11` | `$number-tokens-padding-11` | 36px |
+| `--Padding-12` | `$number-tokens-padding-12` | 40px |
+| `--Padding-13` | `$number-tokens-padding-13` | 48px |
+
+**Corner radius**
+
+| Figma variable | SCSS token | Value |
+| --- | --- | --- |
+| `--Corner-Radius-1` | `$number-tokens-corner-radius-1` | 2px |
+| `--Corner-Radius-2` | `$number-tokens-corner-radius-2` | 4px |
+| `--Corner-Radius-3` | `$number-tokens-corner-radius-3` | 8px |
+
+**Border weight**
+
+| Figma variable | SCSS token | Value |
+| --- | --- | --- |
+| `--Weight-1` | `$number-tokens-weight-1` | 1px |
+| `--Weight-2` | `$number-tokens-weight-2` | 2px |
+| `--Weight-3` | `$number-tokens-weight-3` | 4px |
+
+**Size**
+
+| Figma variable | SCSS token | Value |
+| --- | --- | --- |
+| `--Size-1` | `$number-tokens-size-1` | 12px |
+
+<!-- figma-tokens:end -->
+
+Deprecated, still defined so existing code compiles (not in Figma; do not use in new code): `$color-tokens-border-<primary|secondary|success|warning>-default`,
+`$color-tokens-surface-tertiary-background`, `$number-tokens-padding-4` (10px), `$number-tokens-padding-7` (20px), `$number-tokens-padding-14` (50px).
 
 ---
 
@@ -210,9 +421,9 @@ The library has no 8px "unit"; spacing is a token list in `rem` (16px root). Use
 | – | `$number-tokens-spacing-8` | 40 | Large section breaks |
 | – | `$number-tokens-spacing-9` | 64 | Empty-state padding, landing sections |
 | – | `$number-tokens-spacing-10` | 80 | Landing hero |
-| `$sp-20` | `$number-tokens-padding-7` | 20 | Card padding in dashboards |
+| `$sp-20` | `$number-tokens-padding-7` (deprecated: 20px is no longer a Figma value) | 20 | Card padding in dashboards; prefer `$sp-24` in new designs |
 
-Padding tokens `$number-tokens-padding-1…14` follow the primitive scale (`$primitives-numbers-N`: 1, 2, 4, 8, 10, 12, 16, 20, 24, 28, 32, 36, 40, 48, 50, 64, 80px).
+Padding tokens `$number-tokens-padding-N` and `$number-tokens-other-N` follow the Figma number scale `$primitives-numbers-0…13` = 1, 2, 4, 8, 12, 16, 24, 28, 32, 36, 40, 48, 64, 80px (so `padding-1` is 2px, `padding-5` is 12px). `$number-tokens-size-1` is 12px. The full padding list is in 1.8.
 
 Rules: stay on the scale; card padding 20px (`$sp-20`) in dashboards, 24px (`$sp-24`) for forms and auth cards; grid gap 16px; gap between a title and its content 16px.
 

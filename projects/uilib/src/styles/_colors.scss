@@ -28,13 +28,21 @@ $color-tokens-surface-success-background-light: $primitives-colors-success-succe
 $color-tokens-surface-success-default: $primitives-colors-success-success;
 $color-tokens-surface-success-hover: $primitives-colors-success-success-75;
 $color-tokens-surface-success-pressed: $primitives-colors-success-success-100;
-$color-tokens-surface-tertiary-background: $primitives-colors-tertiary-cyan-30;
+$color-tokens-surface-td-synnex-background-dark: $primitives-colors-tds-green-green-20;
+$color-tokens-surface-td-synnex-background-light: $primitives-colors-tds-green-green-30;
+$color-tokens-surface-td-synnex-default: $primitives-colors-tds-green-green-10;
+$color-tokens-surface-tertiary-background-dark: $primitives-colors-tertiary-cyan-20;
+$color-tokens-surface-tertiary-background-light: $primitives-colors-tertiary-cyan-30;
+$color-tokens-surface-tertiary-background: $primitives-colors-tertiary-cyan-30; // deprecated: use -background-light
 $color-tokens-surface-tertiary-default: $primitives-colors-tertiary-cyan-10;
 $color-tokens-surface-warning-background-dark: $primitives-colors-warning-warning-25;
 $color-tokens-surface-warning-background-light: $primitives-colors-warning-warning-0;
 $color-tokens-surface-warning-default: $primitives-colors-warning-warning;
 $color-tokens-surface-warning-hover: $primitives-colors-warning-warning-75;
 $color-tokens-surface-warning-pressed: $primitives-colors-warning-warning-100;
+$color-tokens-surface-wlmp-background-dark: $primitives-colors-wlmp-wlmp-blue-20;
+$color-tokens-surface-wlmp-background-light: $primitives-colors-wlmp-wlmp-blue-30;
+$color-tokens-surface-wlmp-default: $primitives-colors-wlmp-wlmp-blue-10;
 
 //content
 $color-tokens-content-error-default: $primitives-colors-error-error;
@@ -55,18 +63,25 @@ $color-tokens-content-neutral-heading2-label2-body1: $primitives-colors-neutral-
 $color-tokens-content-neutral-hover: $primitives-colors-neutral-gray-100;
 $color-tokens-content-others-blue-dark: $primitives-colors-others-blue-dark;
 $color-tokens-content-others-blue-light: $primitives-colors-others-blue-light;
+$color-tokens-content-others-blue-medium: $primitives-colors-others-blue-medium;
 $color-tokens-content-others-green-dark: $primitives-colors-others-green-dark;
 $color-tokens-content-others-green-light: $primitives-colors-others-green-light;
+$color-tokens-content-others-green-medium: $primitives-colors-others-green-medium;
 $color-tokens-content-others-orange-dark: $primitives-colors-others-orange-dark;
 $color-tokens-content-others-orange-light: $primitives-colors-others-orange-light;
+$color-tokens-content-others-orange-medium: $primitives-colors-others-orange-medium;
 $color-tokens-content-others-pink-dark: $primitives-colors-others-pink-dark;
 $color-tokens-content-others-pink-light: $primitives-colors-others-pink-light;
+$color-tokens-content-others-pink-medium: $primitives-colors-others-pink-medium;
 $color-tokens-content-others-purple-dark: $primitives-colors-others-purple-dark;
 $color-tokens-content-others-purple-light: $primitives-colors-others-purple-light;
+$color-tokens-content-others-purple-medium: $primitives-colors-others-purple-medium;
 $color-tokens-content-others-turquoise-dark: $primitives-colors-others-turquoise-dark;
 $color-tokens-content-others-turquoise-light: $primitives-colors-others-turquoise-light;
+$color-tokens-content-others-turquoise-medium: $primitives-colors-others-turquoise-medium;
 $color-tokens-content-others-yellow-dark: $primitives-colors-others-yellow-dark;
 $color-tokens-content-others-yellow-light: $primitives-colors-others-yellow-light;
+$color-tokens-content-others-yellow-medium: $primitives-colors-others-yellow-medium;
 $color-tokens-content-primary-default: $primitives-colors-primary-blue-60-primary-color;
 $color-tokens-content-primary-hover: $primitives-colors-primary-blue-70;
 $color-tokens-content-primary-pressed: $primitives-colors-primary-blue-80;
@@ -76,23 +91,40 @@ $color-tokens-content-secondary-pressed: $primitives-colors-secondary-orange-80;
 $color-tokens-content-success-default: $primitives-colors-success-success;
 $color-tokens-content-success-hover: $primitives-colors-success-success-75;
 $color-tokens-content-success-pressed: $primitives-colors-success-success-100;
+$color-tokens-content-td-synnex-dark: $primitives-colors-tds-green-green-10;
+$color-tokens-content-td-synnex-light: $primitives-colors-tds-green-green-30;
 $color-tokens-content-tertiary-dark: $primitives-colors-tertiary-cyan-10;
 $color-tokens-content-tertiary-light: $primitives-colors-tertiary-cyan-20;
 $color-tokens-content-warning-default: $primitives-colors-warning-warning;
 $color-tokens-content-warning-hover: $primitives-colors-warning-warning-75;
 $color-tokens-content-warning-pressed: $primitives-colors-warning-warning-100;
+$color-tokens-content-wlmp-dark: $primitives-colors-wlmp-wlmp-blue-10;
+$color-tokens-content-wlmp-light: $primitives-colors-wlmp-wlmp-blue-30;
 
 
-//Border
+//Border (Figma names: -dark / -light; the old -default names stay as deprecated aliases)
+$color-tokens-border-error-dark: $primitives-colors-error-error;
+$color-tokens-border-error-light: $primitives-colors-error-error-50;
+$color-tokens-border-focus-blue-focus-a11y: $primitives-colors-focus-blue-outline;
 $color-tokens-border-neutral-dark-stroke-divider: $primitives-colors-neutral-gray-70;
 $color-tokens-border-neutral-light-stroke-divider: $primitives-colors-neutral-gray-50;
-$color-tokens-border-primary-default: $primitives-colors-primary-blue-60-primary-color;
+$color-tokens-border-primary-dark: $primitives-colors-primary-blue-60-primary-color;
 $color-tokens-border-primary-light: $primitives-colors-primary-blue-20;
-$color-tokens-border-secondary-default: $primitives-colors-secondary-orange-60-secondary-color;
+$color-tokens-border-secondary-dark: $primitives-colors-secondary-orange-60-secondary-color;
 $color-tokens-border-secondary-light: $primitives-colors-secondary-orange-20;
-$color-tokens-border-success-default: $primitives-colors-success-success;
+$color-tokens-border-success-dark: $primitives-colors-success-success;
 $color-tokens-border-success-light: $primitives-colors-success-success-50;
+$color-tokens-border-td-synnex-dark: $primitives-colors-tds-green-green-10;
+$color-tokens-border-td-synnex-light: $primitives-colors-tds-green-green-20;
 $color-tokens-border-tertiary-dark: $primitives-colors-tertiary-cyan-10;
 $color-tokens-border-tertiary-light: $primitives-colors-tertiary-cyan-20;
-$color-tokens-border-warning-default: $primitives-colors-warning-warning;
+$color-tokens-border-warning-dark: $primitives-colors-warning-warning;
 $color-tokens-border-warning-light: $primitives-colors-warning-warning-50;
+$color-tokens-border-wlmp-dark: $primitives-colors-wlmp-wlmp-blue-10;
+$color-tokens-border-wlmp-light: $primitives-colors-wlmp-wlmp-blue-20;
+
+// deprecated aliases (renamed in Figma to -dark)
+$color-tokens-border-primary-default: $color-tokens-border-primary-dark; // deprecated
+$color-tokens-border-secondary-default: $color-tokens-border-secondary-dark; // deprecated
+$color-tokens-border-success-default: $color-tokens-border-success-dark; // deprecated
+$color-tokens-border-warning-default: $color-tokens-border-warning-dark; // deprecated

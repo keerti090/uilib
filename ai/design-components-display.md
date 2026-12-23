@@ -179,7 +179,7 @@ Circular avatar: image, initials, icon or placeholder, with an optional status d
 | `name` | `string` | `''` | With `type="initials"`, initials come from the first two words of `name` unless `initials` is set |
 | `initials` | `string` | `''` |  |
 | `icon` | `string` | `'person'` | `icon` type: blue glyph on `$primary-light` |
-| `color` | **`blue`** · `green` · `orange` · `pink` · `purple` · `turquoise` · `yellow` · `default` | `'blue'` | Initials background; orange / pink / turquoise / yellow use black text |
+| `color` | **`blue`** · `green` · `orange` · `pink` · `purple` · `turquoise` · `yellow` · `default` | `'blue'` | Initials background; `orange` and `yellow` use black text (8:1 and better), the rest use white |
 | `status` | **`none`** · `online` (green) · `offline` (gray) · `away` (yellow) · `busy` (red) | `'none'` | Bottom-end dot with 2px white ring |
 
 

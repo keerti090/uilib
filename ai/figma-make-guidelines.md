@@ -172,6 +172,13 @@ check that every prototype draws on the same components.
 
 ### 1.1 Roles (aliases) and their tokens
 
+**Names from Figma win.** When the Figma MCP returns a variable name (`--Surface-Primary-Default`, `--Content-Neutral-Body2`,
+`--Spacing-5`), use the matching SCSS variable exactly as in the table in 1.8, not an alias and never a hex. The rule is mechanical:
+`--Surface-/Content-/Border-X` → `$color-tokens-surface-/content-/border-x` (lowercase), `--Colors-Neutral-Gray-80` → `$primitives-colors-neutral-gray-80`,
+`--Numbers-N` → `$primitives-numbers-N`, `--Spacing-/Padding-/Corner-Radius-/Weight-/Size-N` → `$number-tokens-…-N`,
+`--Others-N` → `$number-tokens-other-N`. Use an alias below only when Figma gave no variable. If a variable has no SCSS token,
+report it as a gap; do not invent one. `node ai/eval-pack/check-docs.mjs` verifies every Figma variable exists in the SCSS with the same value.
+
 | Alias | Library token | Hex | Use |
 | --- | --- | --- | --- |
 | `$primary-main` | `$color-tokens-surface-primary-default` (blue-60) | #0C558C | Primary buttons, links, selection, app bar, brand focus |
@@ -693,7 +700,7 @@ Circular avatar: image, initials, icon or placeholder, with an optional status d
 | `name` | `string` | `''` | With `type="initials"`, initials come from the first two words of `name` unless `initials` is set |
 | `initials` | `string` | `''` |  |
 | `icon` | `string` | `'person'` | `icon` type: blue glyph on `$primary-light` |
-| `color` | **`blue`** · `green` · `orange` · `pink` · `purple` · `turquoise` · `yellow` · `default` | `'blue'` | Initials background; orange / pink / turquoise / yellow use black text |
+| `color` | **`blue`** · `green` · `orange` · `pink` · `purple` · `turquoise` · `yellow` · `default` | `'blue'` | Initials background; `orange` and `yellow` use black text (8:1 and better), the rest use white |
 | `status` | **`none`** · `online` (green) · `offline` (gray) · `away` (yellow) · `busy` (red) | `'none'` | Bottom-end dot with 2px white ring |
 
 ### AvatarGroup

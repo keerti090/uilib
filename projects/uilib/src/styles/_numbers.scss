@@ -1,47 +1,50 @@
 @use 'primitives' as *;
 
+// Mirrors Figma number variables (Spacing / Padding / Corner Radius / Weight / Size / Others).
+// Keep in step with ai/eval-pack/figma-variables.css; `node ai/eval-pack/check-docs.mjs` fails on drift.
+
 /* Spacing Tokens */
-$number-tokens-spacing-10: $primitives-numbers-16;
-$number-tokens-spacing-9: $primitives-numbers-15;
-$number-tokens-spacing-8: $primitives-numbers-12;
-$number-tokens-spacing-7: $primitives-numbers-10;
-$number-tokens-spacing-6: $primitives-numbers-8;
-$number-tokens-spacing-5: $primitives-numbers-6;
-$number-tokens-spacing-4: $primitives-numbers-5;
-$number-tokens-spacing-3: $primitives-numbers-3;
-$number-tokens-spacing-2: $primitives-numbers-2;
-$number-tokens-spacing-1: $primitives-numbers-1;
+$number-tokens-spacing-10: $primitives-numbers-13; // 80px
+$number-tokens-spacing-9: $primitives-numbers-12; // 64px
+$number-tokens-spacing-8: $primitives-numbers-10; // 40px
+$number-tokens-spacing-7: $primitives-numbers-8; // 32px
+$number-tokens-spacing-6: $primitives-numbers-6; // 24px
+$number-tokens-spacing-5: $primitives-numbers-5; // 16px
+$number-tokens-spacing-4: $primitives-numbers-4; // 12px
+$number-tokens-spacing-3: $primitives-numbers-3; // 8px
+$number-tokens-spacing-2: $primitives-numbers-2; // 4px
+$number-tokens-spacing-1: $primitives-numbers-1; // 2px
 
 /* Padding Tokens */
-$number-tokens-padding-1: $primitives-numbers-1;
-$number-tokens-padding-2: $primitives-numbers-2;
-$number-tokens-padding-3: $primitives-numbers-3;
-$number-tokens-padding-4: $primitives-numbers-4;
-$number-tokens-padding-5: $primitives-numbers-5;
-$number-tokens-padding-6: $primitives-numbers-6;
-$number-tokens-padding-7: $primitives-numbers-7;
-$number-tokens-padding-8: $primitives-numbers-8;
-$number-tokens-padding-9: $primitives-numbers-9;
-$number-tokens-padding-10: $primitives-numbers-10;
-$number-tokens-padding-11: $primitives-numbers-11;
-$number-tokens-padding-12: $primitives-numbers-12;
-$number-tokens-padding-13: $primitives-numbers-13;
-$number-tokens-padding-14: $primitives-numbers-14;
+$number-tokens-padding-1: $primitives-numbers-1; // 2px
+$number-tokens-padding-2: $primitives-numbers-2; // 4px
+$number-tokens-padding-3: $primitives-numbers-3; // 8px
+$number-tokens-padding-4: $primitives-numbers-legacy-10px; // 10px, deprecated: removed from Figma
+$number-tokens-padding-5: $primitives-numbers-4; // 12px
+$number-tokens-padding-6: $primitives-numbers-5; // 16px
+$number-tokens-padding-7: $primitives-numbers-legacy-20px; // 20px, deprecated: removed from Figma
+$number-tokens-padding-8: $primitives-numbers-6; // 24px
+$number-tokens-padding-9: $primitives-numbers-7; // 28px
+$number-tokens-padding-10: $primitives-numbers-8; // 32px
+$number-tokens-padding-11: $primitives-numbers-9; // 36px
+$number-tokens-padding-12: $primitives-numbers-10; // 40px
+$number-tokens-padding-13: $primitives-numbers-11; // 48px
+$number-tokens-padding-14: $primitives-numbers-legacy-50px; // 50px, deprecated: removed from Figma
 
 /* Corner Radius Tokens */
-$number-tokens-corner-radius-1: $primitives-numbers-1;
-$number-tokens-corner-radius-2: $primitives-numbers-2;
-$number-tokens-corner-radius-3: $primitives-numbers-3;
+$number-tokens-corner-radius-1: $primitives-numbers-1; // 2px
+$number-tokens-corner-radius-2: $primitives-numbers-2; // 4px
+$number-tokens-corner-radius-3: $primitives-numbers-3; // 8px
 
 /* Weight Tokens */
-$number-tokens-weight-1: $primitives-numbers-0;
-$number-tokens-weight-2: $primitives-numbers-1;
-$number-tokens-weight-3: $primitives-numbers-2;
+$number-tokens-weight-1: $primitives-numbers-0; // 1px
+$number-tokens-weight-2: $primitives-numbers-1; // 2px
+$number-tokens-weight-3: $primitives-numbers-2; // 4px
 
 /* Size Tokens */
-$number-tokens-size-1: $primitives-numbers-5;
+$number-tokens-size-1: $primitives-numbers-4; // 12px
 
-/* Other Tokens */
+/* Other Tokens (Figma "Others-N" = "Numbers-N") */
 $number-tokens-other-0: $primitives-numbers-0;
 $number-tokens-other-1: $primitives-numbers-1;
 $number-tokens-other-2: $primitives-numbers-2;
@@ -56,6 +59,3 @@ $number-tokens-other-10: $primitives-numbers-10;
 $number-tokens-other-11: $primitives-numbers-11;
 $number-tokens-other-12: $primitives-numbers-12;
 $number-tokens-other-13: $primitives-numbers-13;
-$number-tokens-other-14: $primitives-numbers-14;
-$number-tokens-other-15: $primitives-numbers-15;
-$number-tokens-other-16: $primitives-numbers-16;

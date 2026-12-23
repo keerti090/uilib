@@ -113,6 +113,8 @@ instead of uilib, raw hex, direction properties and compiler errors, but have no
 | `check-runs.mjs` | Grades runs (template scan + `ngc`) and writes `runs/report.md` |
 | `make-stories.mjs` | Copies runs into Storybook as stories |
 | `avatar-entry.ts` | Lets `import … from 'uilib/avatar'` resolve (Avatar is not in the package entry point) |
+| `figma-variables.css` | Figma variables export (CSS). Source of truth for token names and values; re-export from Figma when variables change. `check-docs.mjs` fails if the SCSS differs |
+| `token-table.mjs` | Regenerates section 1.8 of `design-foundations.md` from `figma-variables.css` (`check-docs.mjs` fails when it is stale) |
 | `build-guidelines.mjs` | Regenerates `ai/figma-make-guidelines.md`, a single-file copy of the docs for Figma Make and chat tools. Re-run after editing any `design*.md` |
 
 The prototype SCSS alias partial is `projects/uilib/src/styles/_prototype-tokens.scss`.

@@ -60,14 +60,14 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
   &:focus-within {
-    border-color: $color-tokens-border-primary-default;
+    border-color: $color-tokens-border-primary-dark;
     box-shadow: 0 0 0 2px $primitives-colors-focus-blue-outline;
     outline: none;
   }
 }
 
 .appcore-daterangepicker--open .appcore-daterangepicker__control {
-  border-color: $color-tokens-border-primary-default;
+  border-color: $color-tokens-border-primary-dark;
 }
 
 // ─── Calendar icon ────────────────────────────────────────────────────────────

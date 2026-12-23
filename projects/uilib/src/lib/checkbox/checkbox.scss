@@ -90,7 +90,7 @@
 .appcore-checkbox:hover:not(.appcore-checkbox--disabled)
   .appcore-checkbox__input:not(:checked):not(:indeterminate)
   + .appcore-checkbox__box {
-  border-color: $color-tokens-border-primary-default;
+  border-color: $color-tokens-border-primary-dark;
 }
 
 // ─── Focus ring ───────────────────────────────────────────────────────────────

@@ -26,7 +26,7 @@
   --appcore-input-error-color: #{$primitives-colors-error-error};
   --appcore-input-bg: #{$color-tokens-surface-neutral-white};
   --appcore-input-border-color: #{$color-tokens-border-neutral-dark-stroke-divider};
-  --appcore-input-border-focus-color: #{$color-tokens-border-primary-default};
+  --appcore-input-border-focus-color: #{$color-tokens-border-primary-dark};
   --appcore-input-divider-color: #{$color-tokens-border-neutral-light-stroke-divider};
   --appcore-input-disabled-color: #{$color-tokens-content-neutral-disabled};
   --appcore-input-disabled-bg: #{$color-tokens-surface-neutral-white-disabled};
@@ -173,7 +173,7 @@
   &__divider {
     display: inline-block;
     width: $number-tokens-other-0;
-    height: $number-tokens-other-6;
+    height: $number-tokens-other-5;
     margin: 0 $number-tokens-spacing-1;
     background: var(--appcore-input-divider-color);
   }

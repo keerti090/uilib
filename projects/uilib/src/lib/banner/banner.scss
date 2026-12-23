@@ -99,21 +99,21 @@
   // ===== Information Type =====
   &--type-Information {
     background-color: $color-tokens-surface-primary-background-light;
-    border-left-color: $color-tokens-border-primary-default;
+    border-left-color: $color-tokens-border-primary-dark;
     color: $color-tokens-content-primary-default;
   }
 
   // ===== Success Type =====
   &--type-Success {
     background-color: $color-tokens-surface-success-background-light;
-    border-left-color: $color-tokens-border-success-default;
+    border-left-color: $color-tokens-border-success-dark;
     color: $color-tokens-content-success-default;
   }
 
   // ===== Warning Type =====
   &--type-Warning {
     background-color: $color-tokens-surface-warning-background-light;
-    border-left-color: $color-tokens-border-warning-default;
+    border-left-color: $color-tokens-border-warning-dark;
     color: $color-tokens-content-neutral-display-heading1-label1-selected;
   }
 

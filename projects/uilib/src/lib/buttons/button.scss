@@ -93,7 +93,7 @@
   background-color: $color-tokens-surface-neutral-white !important;
   color: $color-tokens-content-primary-default !important;
   border: 1px solid !important;
-  border-color: $color-tokens-border-primary-default !important;
+  border-color: $color-tokens-border-primary-dark !important;
 }
 
 .appcore-button--tertiary {
@@ -125,7 +125,7 @@
 /* Secondary: no hover state – keep same appearance on hover */
 .appcore-button--secondary.appcore-button--hover:hover {
   background-color: $color-tokens-surface-neutral-white !important;
-  border-color: $color-tokens-border-primary-default !important;
+  border-color: $color-tokens-border-primary-dark !important;
   color: $color-tokens-content-primary-default !important;
 }
 
@@ -144,7 +144,7 @@
 /* Link: same as secondary – no hover state */
 .appcore-button--link.appcore-button--hover:hover {
   background-color: $color-tokens-surface-neutral-white !important;
-  border-color: $color-tokens-border-primary-default !important;
+  border-color: $color-tokens-border-primary-dark !important;
   color: $color-tokens-content-primary-default !important;
 }
 

@@ -6,6 +6,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildTable, currentBlock } from './token-table.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const AI = join(HERE, '..');
@@ -172,6 +173,109 @@ if (existsSync(aliasFile)) {
     }
   }
 } else add('WARN', 'projects/uilib/src/styles/_prototype-tokens.scss', 'alias partial not found');
+
+// ---------- 9. Figma variables ↔ SCSS tokens, and hex values quoted in the docs ----------
+// ai/eval-pack/figma-variables.css is the Figma "export variables" CSS. Re-export it from Figma whenever a variable changes.
+// Name rule: --Surface-/Content-/Border-X → $color-tokens-…, --Colors-X → $primitives-colors-…, --Numbers-N → $primitives-numbers-N,
+// --Others-N → $number-tokens-other-N, --Spacing/Padding/Corner-Radius/Weight/Size-N → $number-tokens-…
+{
+  const STYLES = join(ROOT, 'projects/uilib/src/styles');
+  const hexOf = (v) => {
+    v = v.trim();
+    let m;
+    if ((m = v.match(/^#([0-9a-f]{3})$/i))) return '#' + [...m[1]].map((c) => c + c).join('').toUpperCase();
+    if ((m = v.match(/^#([0-9a-f]{6})$/i))) return '#' + m[1].toUpperCase();
+    if ((m = v.match(/^rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)/))) return '#' + [m[1], m[2], m[3]].map((n) => (+n).toString(16).padStart(2, '0')).join('').toUpperCase();
+    return v;
+  };
+  const readScss = (files, flagLegacy) => {
+    const raw = new Map(), legacy = new Set();
+    for (const f of files) {
+      const p = join(STYLES, f);
+      if (!existsSync(p)) continue;
+      const t = readFileSync(p, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+      for (const m of t.matchAll(/^\s*\$([a-z0-9-]+):\s*([^;]+);(.*)$/gm)) {
+        raw.set(m[1], m[2].trim());
+        if (flagLegacy && /\/\/.*\b(deprecated|not in Figma)\b/i.test(m[3])) legacy.add(m[1]);
+      }
+    }
+    return { raw, legacy };
+  };
+  const resolver = (raw) => {
+    const res = (n, seen = new Set()) => {
+      if (!raw.has(n) || seen.has(n)) return undefined;
+      seen.add(n);
+      const v = raw.get(n), m = v.match(/^\$([a-z0-9-]+)$/);
+      return m ? res(m[1], seen) : hexOf(v);
+    };
+    return res;
+  };
+  const tok = readScss(['_primitives.scss', '_colors.scss', '_numbers.scss'], true);
+  const resTok = resolver(tok.raw);
+  const withAlias = readScss(['_primitives.scss', '_colors.scss', '_numbers.scss', '_prototype-tokens.scss'], false);
+  const resAll = resolver(withAlias.raw);
+
+  const FIGMA = join(HERE, 'figma-variables.css');
+  const SCSS_REL = 'projects/uilib/src/styles';
+  if (!existsSync(FIGMA)) add('WARN', 'ai/eval-pack/figma-variables.css', 'missing: export the Figma variables as CSS to this path so token names and values can be checked');
+  else {
+    const fRaw = new Map();
+    for (const m of readFileSync(FIGMA, 'utf8').matchAll(/^\s*--([A-Za-z0-9-]+):\s*([^;]+);/gm)) fRaw.set(m[1], m[2].trim());
+    const fRes = (n, seen = new Set()) => {
+      if (!fRaw.has(n) || seen.has(n)) return undefined;
+      seen.add(n);
+      const v = fRaw.get(n), m = v.match(/^var\(--([A-Za-z0-9-]+)\)$/);
+      return m ? fRes(m[1], seen) : hexOf(v);
+    };
+    const toScss = (n) => {
+      const l = n.toLowerCase();
+      if (l.startsWith('colors-') || l.startsWith('numbers-')) return 'primitives-' + l;
+      if (/^(surface|content|border)-/.test(l)) return 'color-tokens-' + l;
+      if (l.startsWith('others-')) return 'number-tokens-other-' + l.slice(7);
+      return 'number-tokens-' + l;
+    };
+    const mapped = new Set();
+    for (const n of fRaw.keys()) {
+      const s = toScss(n);
+      mapped.add(s);
+      if (!tok.raw.has(s)) { add('ERROR', `${SCSS_REL}`, `Figma variable --${n} has no SCSS token $${s}`); continue; }
+      const a = fRes(n), b = resTok(s);
+      if (a !== b) add('ERROR', `${SCSS_REL}`, `$${s} is ${b} but Figma --${n} is ${a}`);
+    }
+    for (const k of tok.raw.keys()) {
+      if (mapped.has(k) || tok.legacy.has(k) || !/^(primitives|color-tokens|number-tokens)-/.test(k)) continue;
+      add('WARN', `${SCSS_REL}`, `$${k} is not in the Figma export; add it to Figma or mark the line "// deprecated" / "// not in Figma"`);
+    }
+  }
+
+  // hex values quoted next to a token in a doc table row must equal the token's real value
+  for (const [f, t] of Object.entries(docs)) {
+    t.split('\n').forEach((line, i) => {
+      if (!line.startsWith('|')) return;
+      const hexes = [...line.matchAll(/#[0-9A-Fa-f]{6}\b/g)].map((m) => m[0].toUpperCase());
+      // only the cells before the hex describe it ("Text on `$primary-main`" after it does not)
+      const hexAt = line.search(/#[0-9A-Fa-f]{6}\b/);
+      const names = [...line.slice(0, Math.max(hexAt, 0)).matchAll(/`\$([a-z0-9-]+)`/g)].map((m) => m[1]);
+      if (hexes.length === 1) for (const n of names) {
+        const v = resAll(n);
+        if (v && /^#/.test(v) && v !== hexes[0]) add('ERROR', f, `line ${i + 1}: $${n} is ${v} in the SCSS but the doc says ${hexes[0]}`);
+      }
+      const acc = line.match(/^\|\s*`([a-z]+)`\s*\|\s*(#[0-9A-Fa-f]{6})\s*\|(?:\s*(#[0-9A-Fa-f]{6})\s*\|)?\s*(#[0-9A-Fa-f]{6})\s*\|/);
+      if (acc) for (const [shade, hx] of [['dark', acc[2]], ['medium', acc[3]], ['light', acc[4]]]) {
+        if (!hx) continue;
+        const v = resTok(`primitives-colors-others-${acc[1]}-${shade}`);
+        if (v && v !== hx.toUpperCase()) add('ERROR', f, `line ${i + 1}: accent ${acc[1]} ${shade} is ${v} in the SCSS but the doc says ${hx.toUpperCase()}`);
+      }
+    });
+  }
+}
+
+// design-foundations.md 1.8 must be the table generated from figma-variables.css
+if (docs['design-foundations.md'] && existsSync(join(HERE, 'figma-variables.css'))) {
+  const cur = currentBlock(docs['design-foundations.md']);
+  if (cur === null) add('ERROR', 'design-foundations.md', 'section 1.8 markers (figma-tokens:start / end) are missing');
+  else if (cur !== buildTable()) add('ERROR', 'design-foundations.md', 'section 1.8 is stale: run node ai/eval-pack/token-table.mjs');
+}
 
 // ---------- report ----------
 if (process.argv.includes('--json')) console.log(JSON.stringify({ docs: docFiles, components: API.length, findings }, null, 2));

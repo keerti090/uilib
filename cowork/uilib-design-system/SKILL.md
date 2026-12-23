@@ -41,7 +41,7 @@ Generates a proof of concept using the uilib design system.
 
 ### Core Rules (from `design.md`)
 1. **Use library components first** - Prefer `appcore-*` selectors over hand-drawn elements
-2. **Token aliases only** - Use `$primary-main`, `$sp-16`, `$radius`, etc. never raw hex/rgb
+2. **Tokens only, Figma names first** - If Figma gives a variable (e.g. `--Surface-Primary-Default`), use its exact SCSS name from `ai/design-foundations.md` section 1.8 (`$color-tokens-surface-primary-default`). Otherwise use aliases such as `$primary-main`, `$sp-16`, `$radius`. Never raw hex/rgb or off-scale px
 3. **One primary action per view** - Secondary actions use `type="secondary"` (outlined) or `type="tertiary"` (text)
 4. **Status = color + text (+ icon)** - Never color alone as the only error signal
 5. **Accessible by default** - Visible labels, focus rings, 4.5:1 contrast, keyboard reachable
@@ -60,9 +60,9 @@ Generates a proof of concept using the uilib design system.
 
 ### Token Aliases (from `design-foundations.md`)
 - Colors: `$primary-main`, `$success-main`, `$error-main`, `$text-primary`, `$text-secondary`
-- Spacing: `$sp-4` through `$sp-32` (8px base)
-- Radius: `$radius` (default 4px)
-- Shadows: `$shadow-sm`, `$shadow-md`, `$shadow-lg`
+- Spacing: `$sp-4`, `$sp-8`, `$sp-12`, `$sp-16`, `$sp-20`, `$sp-24`, `$sp-32` (named by pixels)
+- Radius: `$radius` (8px)
+- Shadow: `$shadow-card`
 
 ### Prototyping Checklist
 ✅ Uses library components and token aliases only  
@@ -80,7 +80,7 @@ Generates a proof of concept using the uilib design system.
 2. **Ask natural language**: Use `/implement design` or `/create poc` prefixes
 3. **Get exact guidance**: Copilot references `ai/design.md`, `ai/design-foundations.md`, and component docs
 4. **Instant component selectors**: Copilot knows `appcore-button`, `appcore-input`, `appcore-ag-grid-table`, etc.
-5. **Token usage**: Copilot suggests `$primary-main` instead of `#0C558C`, `$sp-16` instead of `16px`
+5. **Token usage**: Copilot suggests `$color-tokens-surface-primary-default` (or the alias `$primary-main`) instead of `#0C558C`, `$sp-16` instead of `16px`
 
 ## Skill Files Referenced
 
