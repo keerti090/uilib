@@ -1,6 +1,6 @@
 ---
 name: uilib-design-system
-description: Rules, tokens and component reference for the uilib Angular design system (appcore-* components, SCSS tokens, Figma variables). Use whenever you build or change UI that should use uilib: implementing a Figma design, prototyping, writing component markup or styles, or choosing tokens.
+description: Rules, tokens and component reference for the uilib Angular design system (appcore-* components, SCSS tokens, Figma variables). Use whenever you build or change UI that should use uilib, such as implementing a Figma design, prototyping, writing component markup or styles, or choosing tokens.
 user-invocable: false
 ---
 
